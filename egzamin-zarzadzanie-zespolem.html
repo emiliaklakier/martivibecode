@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egzamin – Zarządzanie zespołem w biznesie międzynarodowym</title>
+<style>
+:root{
+  --bg:#0f1220; --bg2:#171b2e; --card:#1d2238; --card2:#242a45;
+  --txt:#e8ebf5; --muted:#9aa3c0; --line:#2d3454;
+  --accent:#6c8bff; --accent2:#8a6cff; --good:#2fbf71; --bad:#ff5d6c;
+  --warn:#ffb454; --star:#ffd24a;
+  --radius:16px; --shadow:0 8px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
+html{background:linear-gradient(180deg,var(--bg),#0c0f1a 60%);min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:transparent;position:relative;
+  color:var(--txt);line-height:1.6;font-size:16px;min-height:100vh;
+}
+.bgimg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("https://i.imgur.com/LXqS5Mc.jpeg");
+  background-size:cover;background-position:center;
+  opacity:.5;
+}
+a{color:var(--accent)}
+header{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+  background:rgba(15,18,32,.85);border-bottom:1px solid var(--line);
+}
+.head-inner{max-width:1000px;margin:0 auto;padding:14px 18px}
+.title{font-size:17px;font-weight:700;letter-spacing:.2px}
+.subtitle{font-size:12.5px;color:var(--muted);margin-top:2px}
+nav.tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tab-btn{
+  flex:1 1 auto;min-width:90px;border:1px solid var(--line);background:var(--card);
+  color:var(--txt);padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
+.tab-btn .badge{background:rgba(255,255,255,.18);border-radius:20px;padding:1px 8px;font-size:12px}
+main{max-width:1000px;margin:0 auto;padding:18px;position:relative;z-index:1}
+footer{position:relative;z-index:1}
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2.section{font-size:20px;margin:26px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+
+/* NOTES */
+.note-toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.note-toc a{font-size:13px;text-decoration:none;background:var(--card);border:1px solid var(--line);padding:7px 11px;border-radius:10px;color:var(--muted)}
+.note-toc a:hover{color:var(--txt);border-color:var(--accent)}
+.lecture{margin:30px 0;scroll-margin-top:140px}
+.lecture-head{display:flex;align-items:center;gap:12px;border-left:4px solid var(--accent);padding-left:12px;margin-bottom:6px}
+.lecture-head .num{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lecture-head h2{margin:0;font-size:21px}
+.note h3{font-size:16px;margin:20px 0 6px;color:#cdd5ff}
+.note h4{font-size:14.5px;margin:14px 0 4px;color:var(--warn)}
+.note p{margin:6px 0}
+.note ul{margin:6px 0 6px 0;padding-left:20px}
+.note li{margin:3px 0}
+.note .def{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent2);border-radius:10px;padding:10px 14px;margin:10px 0}
+.note .def b{color:#fff}
+.note .tip{background:rgba(108,139,255,.08);border:1px dashed var(--accent);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}
+.note .exam{background:rgba(255,180,84,.1);border:1px solid var(--warn);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:14px}
+.note .exam b{color:var(--warn)}
+.tbl-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0;border-radius:10px}
+table.tbl{width:100%;min-width:520px;border-collapse:collapse;font-size:13.5px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--card2);color:#cdd5ff}
+.note .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.note .grid2{grid-template-columns:1fr}.note .grid2 .def{margin:4px 0}}
+.pill{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px}
+
+/* TEST */
+.quiz-setup{text-align:center}
+.btn{border:none;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;transition:.15s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+@media(max-width:620px){.mode-grid{grid-template-columns:1fr}}
+.mode-card{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;transition:.15s}
+.mode-card:hover{border-color:var(--accent)}
+.mode-card b{display:block;margin-bottom:3px}
+.mode-card span{font-size:13px;color:var(--muted)}
+.progressbar{height:8px;background:var(--card2);border-radius:20px;overflow:hidden;margin:4px 0 2px}
+.progressbar>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+.q-type{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:20px}
+.q-type.single{background:rgba(108,139,255,.18);color:#aebcff}
+.q-type.multi{background:rgba(138,108,255,.18);color:#c3b0ff}
+.q-text{font-size:18px;font-weight:600;margin:10px 0 4px}
+.q-src{font-size:12px;color:var(--muted);margin-bottom:10px}
+.options{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.12s}
+.opt:hover{border-color:var(--accent)}
+.opt .letter{flex:none;width:26px;height:26px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.opt.selected{border-color:var(--accent);background:rgba(108,139,255,.12)}
+.opt.selected .letter{background:var(--accent);color:#fff;border-color:transparent}
+.opt.correct{border-color:var(--good);background:rgba(47,191,113,.12)}
+.opt.correct .letter{background:var(--good);color:#fff;border-color:transparent}
+.opt.wrong{border-color:var(--bad);background:rgba(255,93,108,.12)}
+.opt.wrong .letter{background:var(--bad);color:#fff;border-color:transparent}
+.opt.locked{cursor:default}
+.opt .otext{flex:1}
+.mark{font-size:13px;font-weight:700;margin-left:6px}
+.explain{margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--good);border-radius:10px;padding:12px 14px;font-size:14.5px;display:none}
+.explain.show{display:block;animation:fade .2s}
+.explain.err{border-left-color:var(--bad)}
+.explain .verdict{font-weight:700;margin-bottom:4px}
+.explain .verdict.ok{color:var(--good)}
+.explain .verdict.no{color:var(--bad)}
+.star-btn{background:none;border:1px solid var(--line);border-radius:10px;padding:7px 11px;cursor:pointer;color:var(--muted);font-size:18px;line-height:1}
+.star-btn.on{color:var(--star);border-color:var(--star)}
+.confirm-btn{width:100%;margin-top:14px}
+.note-multi{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* RESULTS */
+.result-score{font-size:46px;font-weight:800;text-align:center;margin:6px 0}
+.result-sub{text-align:center;color:var(--muted);margin-bottom:8px}
+.ring{display:block;margin:10px auto}
+.stat-row{display:flex;justify-content:space-around;text-align:center;margin:16px 0;flex-wrap:wrap;gap:10px}
+.stat-row .s b{display:block;font-size:24px}
+.stat-row .s span{font-size:12px;color:var(--muted)}
+
+/* HISTORY / REVIEW lists */
+.list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0}
+.list-item small{color:var(--muted)}
+.rev-q{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:10px 0}
+.rev-q .qq{font-weight:600;margin-bottom:6px}
+.rev-q .aa{font-size:14px;color:var(--good)}
+.rev-q .src{font-size:12px;color:var(--muted);margin-top:6px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.icon-del{background:none;border:none;color:var(--bad);cursor:pointer;font-size:13px;text-decoration:underline}
+.tag{font-size:11px;background:var(--card);border:1px solid var(--line);padding:2px 8px;border-radius:20px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 18px 50px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--card2);border:1px solid var(--accent);color:var(--txt);padding:10px 18px;border-radius:30px;font-size:14px;box-shadow:var(--shadow);opacity:0;transition:.3s;z-index:100}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{font-size:12.5px;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.chip.active{background:var(--accent);color:#fff;border-color:transparent}
+</style>
+</head>
+<body>
+<div class="bgimg"></div>
+<header>
+  <div class="head-inner">
+    <div class="title">📚 Zarządzanie zespołem w biznesie międzynarodowym</div>
+    <div class="subtitle">Kompendium do egzaminu · dr K. Osiecka-Brzeska · notatki + interaktywny test</div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-view="notes">📖 Notatki</button>
+      <button class="tab-btn" data-view="test">📝 Test</button>
+      <button class="tab-btn" data-view="review">⭐ Do powtórki <span class="badge" id="revBadge">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== NOTES VIEW ===================== -->
+  <section class="view active" id="view-notes">
+    <div class="card" style="margin-top:4px">
+      <h2 class="section" style="margin-top:0">📖 Notatki do egzaminu</h2>
+      <p style="color:var(--muted);margin-top:0">Szczegółowe, kompletne notatki ułożone chronologicznie według wykładów. Kliknij temat poniżej, aby do niego przejść.</p>
+      <div class="note-toc">
+        <a href="#w1">1. Strategiczna rola ZZL i teorie zarządzania</a>
+        <a href="#w2">2. Opis stanowiska pracy</a>
+        <a href="#w3">3. Przywództwo i motywacja</a>
+        <a href="#w4">4. Cele, delegowanie, feedback, ocena</a>
+        <a href="#w5">5. Rekrutacja, selekcja, mobbing 2026</a>
+        <a href="#w6">6. Testy: Belbin, Blanchard, Holland</a>
+        <a href="#w7">7. Umowy i formy zatrudnienia</a>
+        <a href="#w8">8. Sytuacje problematyczne</a>
+        <a href="#wr">+ Zarządzanie ryzykiem</a>
+      </div>
+    </div>
+
+    <!-- =============== WYKŁAD 1 =============== -->
+    <div class="lecture note" id="w1">
+      <div class="lecture-head"><div><div class="num">Wykład 1</div><h2>Strategiczna rola ZZL. Ewolucja teorii organizacji i zarządzania</h2></div></div>
+
+      <h3>Pojęcia podstawowe</h3>
+      <div class="def"><b>Zespół (system):</b> grupa ludzi pracujących razem dla osiągnięcia określonych celów biznesowych lub projektowych; funkcjonuje przez integrację osób oraz instrumentów pracy. Zespół projektowy to grupa wybrana kierunkowo do realizacji projektu pod przewodnictwem kierownika projektu — po realizacji projektu jest <b>rozwiązywany</b>.</div>
+      <p>Efekty pracy zespołu zależą głównie od ludzi i jakości wykonywania ich zadań. Na efektywność osobistą wpływają: relacje między członkami zespołu, postawy, wiedza i umiejętności poszczególnych osób — <b>szczególnie kierownika</b>.</p>
+      <p class="exam"><b>Cytat na egzamin (H. Ford):</b> „Zabierzcie mi cały majątek, tylko zostawcie mi moich ludzi, a ja odbuduję wszystko”.</p>
+
+      <h3>Zarządzanie / Kierowanie — 4 funkcje</h3>
+      <div class="def"><b>Kierowanie</b> to proces <b>planowania, organizowania, przewodzenia i kontrolowania</b> działalności członków zespołu oraz wykorzystywania wszystkich zasobów dla osiągnięcia ustalonych celów.</div>
+      <ul>
+        <li><b>Planowanie</b> – kierownicy określają cele i działania opierające się na metodzie / danych / logice.</li>
+        <li><b>Organizowanie</b> – koordynacja zasobów ludzkich i materialnych; im bardziej zintegrowana praca, tym większe efekty.</li>
+        <li><b>Przewodzenie / motywowanie</b> – kierowanie podwładnymi i wywieranie wpływu, by wykonali potrzebne zadania.</li>
+        <li><b>Kontrolowanie</b> – zapewnienie osiągnięcia celów; przy nieprawidłowościach: ustalenie przyczyn i poprawa.</li>
+      </ul>
+
+      <h3>2. Ewolucja teorii organizacji i zarządzania</h3>
+      <h4>2.1. Szkoła klasyczna</h4>
+      <p>Pierwsza szkoła zarządzania, w dwóch odmianach: <b>„Naukowa organizacja pracy” F. Taylora</b> oraz <b>„Szkoła administracyjna” H. Fayola</b>. Człowieka widziano przez pryzmat produkcji — jako narzędzie, „mówiącą maszynę” = <b>HOMO ECONOMICUS</b>. Doskonalono relacje człowiek–rzecz i człowiek–maszyna, zapominając o relacji człowiek–człowiek. Wzorzec dla dzisiejszych linii produkcyjnych (ścisły podział pracy); stosowana w produkcji masowej, jednorodnej.</p>
+
+      <h4>2.1.1. Frederick Taylor – „Naukowa organizacja pracy” (tayloryzm)</h4>
+      <p>Taylor przeszedł wszystkie szczeble kariery – od robotnika do prezesa. <b>Istota tayloryzmu:</b> najlepszą drogą do wzrostu efektywności jest doskonalenie podziału pracy, tak aby każdy pracownik wykonywał jedną czynność / operację (opanowuje ją do perfekcji). Wprowadził <b>akordowy system wynagrodzeń</b>.</p>
+      <div class="exam"><b>Na egzamin:</b> <b>Akordowy system wynagrodzeń</b> – wynagrodzenie zależy od ilości (liczby) wykonanych jednostek / wyprodukowanych sztuk, a nie od czasu pracy.</div>
+      <h4>4 zasady zarządzania wg Taylora</h4>
+      <ul>
+        <li>Opracowanie naukowej (uniwersalnej) nauki zarządzania – każdy element pracy analizowany, zastępujący metody empiryczne.</li>
+        <li>Naukowy dobór pracowników oraz ich stopniowe szkolenie i doskonalenie.</li>
+        <li>Współpraca kierownictwa i robotników w realizacji naukowych zasad.</li>
+        <li>Prawie równy podział pracy i odpowiedzialności między kierownictwo a pracowników.</li>
+      </ul>
+      <h4>4 etapy wydajności pracy wg Taylora</h4>
+      <ul>
+        <li>Wybór odpowiedniego pracownika do danej pracy.</li>
+        <li>Przekazanie szczegółowych instrukcji pracy.</li>
+        <li>Maksymalizowanie wysiłku pracownika przez bodźce materialne.</li>
+        <li>Zapewnienie stałego nadzoru i kontroli nad pracownikiem.</li>
+      </ul>
+      <div class="def"><b>Chronometraż:</b> szczegółowe badanie czynności robotników; każdą czynność rozkładano na drobne elementy, by zmierzyć czas potrzebny na ich wykonanie i wydawać racjonalne instrukcje (co i w jakim czasie). Optymalizacja czasu miała zwiększać efektywność.</div>
+      <p>Pracownik jest efektywny gdy: otrzymuje konkretne instrukcje, jego praca dostosowana jest do pracy maszyn, panują odpowiednie warunki (oświetlenie, hałas), a system motywacyjny współgra z dyscyplinarnym.</p>
+      <div class="def"><b>„Kij i marchewka”:</b> system płacowy uwzględnia wydajność. Robotnicy codziennie dostawali kartkę — <b>żółtą</b> (ostrzeżenie: praca poniżej standardów → rady, monitoring, przeniesienie do lżejszej/gorzej płatnej pracy, czasem zwolnienie) lub <b>białą</b> (dobry sygnał, wysokie wynagrodzenie). Obok wysokich premii stosowano kary.</div>
+      <h4>Następcy Taylora</h4>
+      <ul>
+        <li><b>Henry Le Chatelier</b> – naukowo opisał problemy badawcze Taylora.</li>
+        <li><b>Henry Gantt</b> – wykresy (Gantta) porównujące planowany i faktyczny przebieg prac.</li>
+        <li><b>Frank i Lillian Gilbreth</b> – klasyfikacja ruchów elementarnych wg czasu trwania ruchów roboczych.</li>
+        <li><b>Karol Adamiecki</b> – harmonogramy, metody planowania i analizy pracy w zespole.</li>
+      </ul>
+      <h4>Neotayloryzm (tayloryzm naszych czasów)</h4>
+      <p>Przejawy: selekcja najlepszych pracowników; oddzielenie planowania od wykonywania; konstruowanie i przekazywanie informacji zwrotnych; metody chronometrażowe, pomiar czasu i standaryzacja; produkcja modułowa (elastyczna, reagująca na zmiany otoczenia).</p>
+      <p><b>Niedoskonałości systemu Taylora:</b> sposób motywacji i wynagradzania, silnie autorytarny charakter, przedmiotowe traktowanie pracowników.</p>
+
+      <h4>2.1.2. Henri Fayol – „Szkoła administracyjna”</h4>
+      <p>Patrzył na organizację od strony kadry kierowniczej. Jako pierwszy określił funkcje kierownicze: <b>planowanie, organizowanie, kierowanie, kontrolowanie</b>. Dobry menedżer: zna obowiązujące zasady i ma sytuacyjne podejście do problemu. Teza: „Interes osobisty pracownika powinien być podporządkowany interesom firmy” (dziś uzupełniana: całość powinna współprzyczyniać się interesowi jednostki).</p>
+      <h4>14 zasad zarządzania wg Fayola</h4>
+      <p>podział pracy · autorytet · dyscyplina · jedność rozkazodawstwa · jedność kierownictwa · podporządkowanie interesu osobistego interesowi ogółu · wynagrodzenie · centralizacja · ład · hierarchizacja · sprawiedliwość · stabilność personelu · inicjatywa · <b>esprit de corps</b> (harmonia).</p>
+
+      <h4>2.2. Szkoła behawioralna – „Organizacja to ludzie”</h4>
+      <p>Koncentruje się na: motywacji jednostki, zachowaniach grupowych, stosunkach międzyludzkich w pracy, znaczeniu przywództwa i rozstrzyganiu konfliktów.</p>
+
+      <h4>2.3. Szkoła ilościowa</h4>
+      <p>Badania operacyjne i teoria decyzji; wywodzi się z grup badań operacyjnych powoływanych w czasie II wojny światowej.</p>
+
+      <h4>2.4. Biurokratyczny model organizacji – Max Weber</h4>
+      <p>Biurokracja jako logiczny, racjonalny i sprawny model struktury. <b>5 cech:</b></p>
+      <ul>
+        <li>Wyraźny podział pracy – każde stanowisko zajęte przez eksperta.</li>
+        <li>Spójny zestaw zasad zapewniający jednolite wykonywanie zadań.</li>
+        <li>Hierarchia stanowisk – linia podporządkowania od góry do dołu.</li>
+        <li>Bezosobowe prowadzenie firmy i dystans kierowników wobec podwładnych.</li>
+        <li>Przyjmowanie i awansowanie oparte na wiedzy fachowej; ochrona przed arbitralnym zwolnieniem.</li>
+      </ul>
+      <p>Przykłady dziś: agencje rządowe, uniwersytety.</p>
+
+      <h4>2.5. Prawo harmonii – Karol Adamiecki</h4>
+      <p>Dobrze wykonana praca to współpraca harmonii: <b>harmonii wydziałów, harmonii czynności, harmonii ducha</b> (to, co robisz, jest zgodne z tym, co chcesz robić).</p>
+
+      <h4>2.6. Podejście systemowe (schemat integrujący)</h4>
+      <p>Organizacja jako jednorodny, celowy system wzajemnie powiązanych części — działania każdej części wpływają na pozostałe. Pojęcia:</p>
+      <ul>
+        <li><b>Podsystemy</b> – części składające się na całość systemu.</li>
+        <li><b>Synergia</b> – całość jest większa od sumy części.</li>
+        <li><b>Systemy otwarte</b> (współdziałające z otoczeniem) i <b>zamknięte</b>.</li>
+        <li><b>Sprzężenie zwrotne</b> – klucz do kontroli systemów.</li>
+      </ul>
+      <h4>2.6.1–2 Podejście / spojrzenie sytuacyjne</h4>
+      <p>Dostosowanie metod zarządzania do danej sytuacji i warunków. Systemowe akcentuje wzajemne związki między częściami, a sytuacyjne — istotę tych związków (które czynniki mają znaczenie dla zadania). Spojrzenie sytuacyjne: uznanie wewnętrznych zależności, sytuacyjnego charakteru zarządzania, wpływów otoczenia oraz reakcja na szczególne cechy sytuacji.</p>
+    </div>
+
+    <!-- =============== WYKŁAD 2 =============== -->
+    <div class="lecture note" id="w2">
+      <div class="lecture-head"><div><div class="num">Wykład 2</div><h2>Tworzenie stanowisk. Opis stanowiska pracy (OSP)</h2></div></div>
+
+      <div class="def"><b>Stanowisko organizacyjne (pracy)</b> – najmniejszy element struktury organizacyjnej, na którym odbywa się proces pracy; wyróżnia się statycznym układem elementów oraz dynamiką pracy ludzkiej, funkcjonowaniem maszyn i oddziaływaniem otoczenia.</div>
+      <h3>Elementy budowy stanowiska organizacyjnego</h3>
+      <p>nazwa stanowiska · cel realizowany na stanowisku (w ramach celu przedsiębiorstwa) · określenie przedmiotu pracy · zakres zadań, obowiązków i uprawnień · wymagania kompetencyjne · więzi w strukturze (hierarchiczne) · kryteria oceny pracy · wyposażenie i parametry obsługi.</p>
+
+      <h3>Stanowiska liniowe a sztabowe</h3>
+      <p>Różnią się <b>źródłem władzy</b>.</p>
+      <div class="grid2">
+        <div class="def"><b>Liniowe:</b> na bezpośredniej linii podporządkowania, odpowiedzialne za osiąganie celów organizacji. Kierownicy liniowi mają autorytet formalny (władzę legalną), uprawnienia do podejmowania decyzji oraz władzę nagradzania i wymuszania.</div>
+        <div class="def"><b>Sztabowe:</b> nie mają formalnych uprawnień do wydawania poleceń; nie powinny mieć władzy nagradzania/wymuszania; sprawują <b>władzę ekspercką (funkcjonalną)</b> — doradzają, służą radą i wsparciem; wpływają pośrednio na cele główne. W ujęciu klasycznym sztab udziela rad i konsultacji, nie podejmuje decyzji.</div>
+      </div>
+
+      <h3>Opis stanowiska pracy (OSP)</h3>
+      <div class="def"><b>OSP</b> – ujednolicone dla całej firmy narzędzie służące rejestracji i uporządkowaniu zakresu zadań pracowników o określonych umiejętnościach i kwalifikacjach; sformalizowanie zachowań i procesów pracy. Dokument organizacyjny zawierający informacje o stanowisku, ze szczególnym uwzględnieniem zadań, odpowiedzialności i wymaganych kompetencji.</div>
+      <p class="exam"><b>Kluczowa koncepcja:</b> OSP dotyczy <b>PRACY, a nie OSOBY</b>, która aktualnie zajmuje stanowisko. Patrzymy z punktu widzenia firmy i stanowiska jako komponentu organizacji, nie z punktu widzenia preferencji konkretnego człowieka.</p>
+      <p>OSP jest <b>pojęciem szerszym niż zakres obowiązków</b>. Podstawowy opis zawiera m.in.: nazwę stanowiska, relacje podległości, cel ogólny, podstawowe obszary wyników / główne zadania, miejsce i rolę w wewnętrznym podziale pracy.</p>
+      <h4>Czemu służy OSP (zastosowania w ZZL)</h4>
+      <ul>
+        <li>Rekrutacja i selekcja kandydatów (i informowanie kandydatów o stanowisku).</li>
+        <li>Oceny okresowe (kryteria oceny dla grup stanowisk, profile kompetencyjne).</li>
+        <li>Planowanie i realizacja szkoleń (precyzyjne potrzeby szkoleniowe).</li>
+        <li>Planowanie ścieżek kariery i rozwoju (ścieżki awansu / specjalizacji).</li>
+        <li>Kształtowanie wynagrodzeń (wartościowanie stanowisk → system wynagrodzeń zasadniczych; systemy premiowe).</li>
+        <li>Projektowanie zmian w organizacji (nowe/zmodyfikowane stanowiska, porządkowanie struktury).</li>
+        <li>Podstawa do napisania umowy o pracę.</li>
+      </ul>
+      <div class="tip">Parametry przydatne przy wartościowaniu/wynagrodzeniach z OSP: poziomy umiejętności i uprawnień, charakter pracy, środowisko pracy (zagrożenia, wysiłek fiz./psych.), odpowiedzialności (finansowa, nadzorcza), poziom wykształcenia.</div>
+
+      <h3>Projektowanie OSP</h3>
+      <p>Oznacza ustalenie obszarów do opisania oraz wyglądu formularza. Gotowy OSP powinien odpowiadać na <b>8 kluczowych pytań:</b></p>
+      <ul>
+        <li>1. Jakie są relacje związane z podległością służbową (nad i pod stanowiskiem)?</li>
+        <li>2. Jakie są kluczowe zadania i obszary wyników?</li>
+        <li>3. Jakie są specyficzne uprawnienia (rola stanowiska)?</li>
+        <li>4. Jakie narzędzia, materiały i wyposażenie są używane?</li>
+        <li>5. Jakie metody / procesy są stosowane?</li>
+        <li>6. Co jest rezultatem pracy, według którego pracownik jest oceniany (<b>wskaźniki efektywności – KPI</b>)?</li>
+        <li>7. Jakie zachowania, umiejętności, wiedza i doświadczenie są najważniejsze (kompetencje)?</li>
+        <li>8. W jakim środowisku odbywa się praca?</li>
+      </ul>
+      <p>Nie ma jednego uniwersalnego „najlepszego” wykazu obszarów OSP — zależy od celu opisu, specyfiki branży i struktury, planowanych zastosowań oraz aktualnych i przyszłych potrzeb organizacji.</p>
+
+      <h3>Metody zbierania informacji do OSP (5)</h3>
+      <ul>
+        <li><b>Przeglądy istniejących wcześniej opisów stanowisk</b> – analiza opisów własnych i pozyskanych z zewnątrz.</li>
+        <li><b>Wywiady bezpośrednie „180 stopni”</b> – rozmowa wg ustalonej struktury z osobą zajmującą stanowisko oraz jej bezpośrednim przełożonym.</li>
+        <li><b>Panele specjalistyczne</b> – moderowana rozmowa z wybranymi pracownikami pełniącymi różne role wobec stanowiska.</li>
+        <li><b>Listy kontrolne czynności do wykonania</b> (opisy procesów).</li>
+        <li><b>Obserwacje.</b></li>
+      </ul>
+      <p>Metody można stosować oddzielnie lub łącznie. Opisy mają dać przejrzysty kwestionariusz, zidentyfikować obowiązki i zadania, kompetencje, odpowiedzialność, uprawnienia, wyposażenie, relacje z innymi, wymagania formalne i środowisko pracy.</p>
+    </div>
+
+    <!-- =============== WYKŁAD 3 =============== -->
+    <div class="lecture note" id="w3">
+      <div class="lecture-head"><div><div class="num">Wykład 3</div><h2>Przywództwo, rola lidera, first-time manager i motywacja</h2></div></div>
+
+      <div class="def"><b>Przywództwo</b> – zdolność wpływania na innych ludzi tak, aby <b>dobrowolnie</b> angażowali się w realizację wspólnych celów. Siła lidera wynika nie tylko z formalnej władzy, ale z autorytetu, kompetencji, komunikacji i umiejętności budowania relacji.</div>
+      <h3>Przywództwo a zarządzanie</h3>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Zarządzanie</th><th>Przywództwo</th></tr>
+      <tr><td>planowanie, organizowanie pracy, kontrolowanie wyników, koordynowanie zasobów</td><td>wyznaczanie kierunku, inspirowanie ludzi, budowanie zaangażowania, wspieranie zmian i rozwoju</td></tr></table></div>
+      <p class="exam"><b>Pointa:</b> Menedżer dba, by zadania zostały wykonane; lider sprawia, że ludzie <b>chcą</b> je wykonywać dobrze i z poczuciem sensu.</p>
+
+      <h3>Role lidera (7)</h3>
+      <p>wyznaczanie kierunku · podejmowanie decyzji (zawsze = odpowiedzialność) · organizowanie pracy · komunikowanie · rozwiązywanie konfliktów · wspieranie rozwoju pracowników · budowanie zaangażowania.</p>
+      <h3>Cechy skutecznego lidera</h3>
+      <p>odpowiedzialność · wiarygodność · konsekwencja · umiejętność słuchania · dobra komunikacja · empatia · odporność na stres · umiejętność podejmowania decyzji · elastyczność · zdolność budowania zaufania. Kluczowa jest <b>spójność</b> (mówi o współpracy → sam słucha; oczekuje zaangażowania → daje przykład).</p>
+
+      <h3>Style przywództwa</h3>
+      <ul>
+        <li><b>Autokratyczny</b> – lider sam decyduje i ściśle kontroluje; skuteczny w kryzysie/przy szybkich decyzjach, ale długofalowo osłabia samodzielność i motywację.</li>
+        <li><b>Demokratyczny</b> – angażuje zespół, konsultuje, uwzględnia opinie; sprzyja zaangażowaniu i współodpowiedzialności.</li>
+        <li><b>Liberalny</b> – duża swoboda; działa w zespołach eksperckich, ale przy braku kompetencji → chaos.</li>
+        <li><b>Sytuacyjny</b> – brak jednego najlepszego stylu; dostosowanie do sytuacji, doświadczenia pracownika, rodzaju zadania i etapu rozwoju zespołu. <b>Współcześnie uznawany za szczególnie wartościowy.</b></li>
+      </ul>
+
+      <h3>Siatka stylów kierowania Blake'a i Mouton</h3>
+      <p>Model oparty na dwóch osiach: <b>orientacja na produkcję (zadania)</b> i <b>orientacja na ludzi</b> (skala 1–9). Daje <b>81 stylów</b>; 5 nazwanych:</p>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Styl</th><th>Charakterystyka</th></tr>
+        <tr><td><b>1.1 Zubożony / bierny</b></td><td>Minimalne zainteresowanie obiema sferami; minimum wysiłku, by utrzymać się na stanowisku.</td></tr>
+        <tr><td><b>1.9 Klubowy</b></td><td>Wysoka troska o ludzi, niski nacisk na zadania; dobra atmosfera kosztem efektywności.</td></tr>
+        <tr><td><b>9.1 Autokratyczny / zadaniowy</b></td><td>Skupienie na wynikach; ludzie traktowani przedmiotowo, dominuje kontrola i polecenia.</td></tr>
+        <tr><td><b>5.5 Zrównoważony / zachowawczy</b></td><td>Kompromis; średnia wydajność przy poprawnym morale.</td></tr>
+        <tr><td><b>9.9 Demokratyczny / zespołowy</b></td><td>Maks. orientacja na zadania i ludzi; <b>uważany za najbardziej efektywny</b> (zaangażowanie, zaufanie, wspólne cele).</td></tr>
+      </table></div>
+      <p><b>Krytyka:</b> brak uwzględnienia kontekstu organizacyjnego; opiera się tylko na dwóch wymiarach. <b>Rola płci:</b> stereotypy (kobiety – demokratyczne, mężczyźni – autokratyczne), ale badania dają mieszane wyniki — efektywność zależy od wielu czynników niezależnie od płci.</p>
+
+      <h3>First-time manager</h3>
+      <div class="def"><b>First-time manager</b> – osoba obejmująca po raz pierwszy funkcję kierowniczą, często awansująca z roli specjalisty. Najtrudniejsza zmiana: od wykonywania pracy samodzielnie do odpowiadania za wyniki innych.</div>
+      <p><b>Dlaczego trudne:</b> zarządza byłymi współpracownikami; musi nauczyć się delegowania; przechodzi z eksperta do koordynatora/lidera; odpowiada za cały zespół; łączy cele organizacji z potrzebami ludzi.</p>
+      <h4>Najczęstsze wyzwania</h4>
+      <p>trudność w delegowaniu · zmienione relacje z zespołem · potrzeba niepopularnych decyzji · odpowiedzialność za ludzi · brak przygotowania menedżerskiego.</p>
+      <h4>Jak budować rolę</h4>
+      <p>jasno określać oczekiwania · słuchać ludzi · uczyć się delegowania (świadome powierzanie zadań z odpowiedzialnością i wsparciem) · prosić o feedback · budować autorytet na kompetencjach i postawie (uczciwość, konsekwencja, szacunek, profesjonalizm).</p>
+
+      <h3>Motywacja</h3>
+      <div class="def"><b>Motywacja</b> – zespół czynników pobudzających człowieka do działania, ukierunkowujących wysiłek i wpływających na wytrwałość w realizacji celów.</div>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Wewnętrzna</th><th>Zewnętrzna</th></tr>
+      <tr><td>z samej pracy/przekonań: lubi to, widzi sens, chce się rozwijać, satysfakcja z osiągnięć</td><td>czynniki zewnętrzne: wynagrodzenie, premie, awans, nagrody, uznanie, obawa przed karą</td></tr></table></div>
+      <p class="exam">Cenniejsza jest motywacja <b>wewnętrzna</b> – trwalsza i silniej wpływa na zaangażowanie.</p>
+      <p><b>Co motywuje:</b> poczucie sensu · uznanie/docenienie · dobra atmosfera · sprawiedliwe wynagrodzenie · rozwój · autonomia · bezpieczeństwo zatrudnienia · jasne zasady · dobre relacje z przełożonym · ciekawe projekty.</p>
+
+      <h3>Teorie motywacji</h3>
+      <h4>Teorie treści (potrzeb)</h4>
+      <ul>
+        <li><b>Hierarchia potrzeb Maslowa</b> – od fizjologicznych, przez bezpieczeństwo, społeczne, uznania, po samorealizację. Trudno o zaangażowanie bez poczucia stabilności/sprawiedliwości.</li>
+        <li><b>Teoria dwuczynnikowa Herzberga</b> – <b>czynniki higieny</b> (płaca, warunki pracy, relacje z przełożonym) – ich brak powoduje niezadowolenie, ale same nie motywują; <b>czynniki motywujące/motywatory</b> (osiągnięcia, uznanie, rozwój, odpowiedzialność) – budują zaangażowanie.</li>
+        <li><b>Teoria ERG (Alderfera)</b> – uproszczony Maslow: potrzeby egzystencjalne, relacyjne, wzrostu.</li>
+        <li><b>Teoria potrzeb McClellanda</b> – potrzeba osiągnięć, władzy i przynależności.</li>
+      </ul>
+      <h4>Teorie procesu</h4>
+      <ul>
+        <li><b>Teoria oczekiwań Vrooma</b> – motywacja = <b>oczekiwanie</b> (wysiłek → wynik) × <b>instrumentalność</b> (wynik → nagroda) × <b>walencja / wartościowość</b> (wartość nagrody). Kierownik musi dotrzymywać obietnic dot. nagród.</li>
+        <li><b>Teoria sprawiedliwości Adamsa</b> – pracownicy porównują swój wkład i nagrody z innymi; dążą do sprawiedliwego traktowania.</li>
+        <li><b>Teoria wyznaczania celów Locke'a</b> – sprecyzowane i ambitne cele motywują bardziej niż ogólne zadania.</li>
+      </ul>
+      <h4>Inne teorie</h4>
+      <ul>
+        <li><b>Teoria X i Y McGregora</b> – <b>X:</b> ludzie leniwi, unikają odpowiedzialności, wymagają kontroli (motywacja płacą/karą); <b>Y:</b> kreatywni, zaangażowani, szukają samorealizacji (rozwój, autonomia, partycypacja, delegowanie).</li>
+        <li><b>Teoria pobudzenia (Yerkesa-Dodsona)</b> – motywacja zależy od optymalnego poziomu stresu/napięcia.</li>
+        <li><b>Homo oeconomicus</b> – wczesne ujęcie motywacji = relacja motywacja–płaca (prekursor: Taylor); człowiek racjonalny kalkulujący korzyści materialne.</li>
+      </ul>
+      <h4>Motywacja a pokolenia</h4>
+      <p><b>X:</b> stabilność, finanse, jasna hierarchia. <b>Y:</b> rozwój, work-life balance, sens pracy. <b>Z:</b> wysokie zarobki (środek do realizacji pasji), stabilizacja, rozwój, elastyczność (praca zdalna/hybrydowa), dobra atmosfera, sens pracy, przejrzystość zasad, płaskie struktury, kultura feedbacku.</p>
+
+      <h3>Rola lidera w motywowaniu + demotywatory</h3>
+      <p>Lider motywuje przez: jasne cele · informację zwrotną · docenianie (niekoniecznie finansowe) · rozwój · zaufanie · sprawiedliwość.</p>
+      <p><b>Demotywatory:</b> brak docenienia · niesprawiedliwe traktowanie · niejasne cele · nadmierna kontrola · brak feedbacku · chaos organizacyjny · ignorowanie pomysłów · brak rozwoju · zła atmosfera/konflikty · niespójność słów i działań lidera.</p>
+    </div>
+
+    <!-- =============== WYKŁAD 4 =============== -->
+    <div class="lecture note" id="w4">
+      <div class="lecture-head"><div><div class="num">Wykład 4</div><h2>Cele, zadania, delegowanie, informacja zwrotna, ocena</h2></div></div>
+      <p class="exam"><b>Cykl zarządzania zespołem (5 elementów):</b> 1. Cele (po co?) → 2. Zadania (co i kiedy?) → 3. Delegowanie (kto i z jakimi uprawnieniami?) → 4. Feedback (jak korygujemy kurs?) → 5. Ocena (co dalej?). Najczęstszy błąd: pominięcie któregoś elementu.</p>
+
+      <h3>Stawianie celów</h3>
+      <p>Dobrze postawiony cel odpowiada na pytanie: <b>po czym poznamy, że zespół odniósł sukces?</b> Cel opisuje zmianę/rezultat, nie listę czynności.</p>
+      <div class="def"><b>SMART</b> – <b>S</b>konkretny, <b>M</b>ierzalny, <b>A</b>osiągalny (achievable), <b>R</b>istotny (relevant), <b>T</b>określony w czasie. Punkt wyjścia do wyznaczania celów.</div>
+      <h4>Metody wyznaczania celów (mapa)</h4>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Metoda</th><th>Kiedy używać / co akcentuje</th></tr>
+        <tr><td><b>OKR</b> (Objective + Key Results)</td><td>Cele ambitne, zespołowe, strategiczne; oddziela inspirujący kierunek (Objective) od mierzalnych rezultatów (Key Results). Kieruje energię na najważniejsze rezultaty.</td></tr>
+        <tr><td><b>CLEAR</b></td><td>Środowisko zmienne/projektowe; Collaborative, Limited, Emotional, Appreciable, Refinable. Cel może ewoluować, ale nie może być niejasny.</td></tr>
+        <tr><td><b>GROW</b></td><td>Rozmowy 1:1, coaching, rozwój: Goal, Reality, Options, Will.</td></tr>
+        <tr><td><b>WOOP</b></td><td>Łączy cel z motywacją i przeszkodami: Wish, Outcome, Obstacle, Plan.</td></tr>
+        <tr><td><b>MBO</b></td><td>Zarządzanie przez cele – menedżer i pracownik wspólnie ustalają cele, monitorują postęp i omawiają wyniki (powiązanie z oceną roczną).</td></tr>
+        <tr><td><b>KPI</b></td><td>Cele z danych i wskaźników: sprzedaż, jakość, czas, koszty, satysfakcja, rotacja.</td></tr>
+      </table></div>
+      <p><b>Cele kaskadowe:</b> Strategia organizacji → cel zespołu → cele indywidualne → zadania tygodnia. Cel osoby powinien wspierać cel zespołu i organizacji.</p>
+      <p><b>Matryca priorytetów:</b> ważne+pilne (robić) · ważne+niepilne (planować) · pilne+mało ważne (delegować) · mało ważne+niepilne (usunąć/odłożyć).</p>
+
+      <h3>Wyznaczanie zadań</h3>
+      <p>Zadanie zrozumiałe tak samo przez menedżera i wykonawcę. Elementy: <b>Co?</b> (zakres) · <b>Po co?</b> (efekt) · <b>Kto?</b> (właściciel) · <b>Do kiedy?</b> (termin, kamienie milowe) · <b>Jak dobrze?</b> (kryterium jakości).</p>
+
+      <h3>Delegowanie</h3>
+      <div class="def"><b>Delegowanie</b> to NIE „zrzucanie pracy”, lecz świadome przekazanie <b>zadania + uprawnień (decyzyjności) + odpowiedzialności</b> — wszystkie trzy razem. Menedżer może delegować wykonanie, ale <b>nie końcową odpowiedzialność za wynik</b>.</div>
+      <p><b>Deleguj:</b> zadania rozwojowe, powtarzalne (z checklistą/standardem), decyzje operacyjne. <b>Uważaj / nie deleguj:</b> niejasnych priorytetów (najpierw doprecyzuj), odpowiedzialności menedżerskiej, spraw poufnych/krytycznych, zadań strategicznych bez przygotowania.</p>
+      <h4>5 poziomów delegowania (od instrukcji do autonomii)</h4>
+      <ul>
+        <li><b>1.</b> Wykonaj dokładnie według instrukcji (niska autonomia; nowe/ryzykowne zadania).</li>
+        <li><b>2.</b> Zbadaj temat i zaproponuj rozwiązanie (decyzję podejmuje menedżer).</li>
+        <li><b>3.</b> Podejmij decyzję po konsultacji / akceptacji.</li>
+        <li><b>4.</b> Działaj i informuj o postępie (wysokie zaufanie, monitoring kamieni milowych).</li>
+        <li><b>5.</b> Pełna odpowiedzialność w ustalonym zakresie (pełna autonomia).</li>
+      </ul>
+      <p>Im większe kompetencje i zaufanie, tym wyższy poziom delegowanej decyzyjności (dobór: kompetencje + motywacja + ryzyko zadania + czas na wsparcie).</p>
+      <h4>Brief delegowania – 6 pytań</h4>
+      <p>Cel · Zakres (co w zadaniu, co poza) · Termin (kamienie milowe) · Uprawnienia (jakie decyzje samodzielnie) · Zasoby · Kontrola. Najczęstszy błąd: przekazanie zadania bez kryteriów sukcesu i prawa do decyzji.</p>
+      <h4>Metody delegowania</h4>
+      <p>instruktażowe (instrukcja/checklista) · przez rezultat · rozwojowe · partycypacyjne (pracownik współtworzy) · z mentoringiem (punkty wsparcia).</p>
+      <p><b>Kontrola bez mikrozarządzania:</b> ustal punkty kontrolne, pytaj o ryzyka (pomagaj usuwać przeszkody), dawaj feedback po zakończeniu. Kontrola ma chronić wynik, nie zastępować odpowiedzialność pracownika.</p>
+
+      <h3>Informacja zwrotna (feedback)</h3>
+      <p>Skuteczny feedback: <b>konkretny, szybki, oparty na obserwacji, nastawiony na zmianę zachowania.</b> Unikaj etykiet („jesteś nieodpowiedzialny”) — mów o zachowaniu („raport dotarł 2 dni po terminie”).</p>
+      <h4>Zasady dobrego feedbacku</h4>
+      <p>fakty zamiast etykiet · blisko zdarzenia · pokaż wpływ/konsekwencje · dialog, nie monolog · równowaga (korygujący + wzmacniający) · jasny następny krok.</p>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Metoda</th><th>Schemat / zastosowanie</th></tr>
+        <tr><td><b>SBI</b></td><td>Situation – Behavior – Impact. Krótki, rzeczowy feedback po konkretnej sytuacji; ogranicza obronność (obserwacja, nie osąd). Wariant <b>SBI + Next Steps / SBIN</b> dodaje część rozwojową.</td></tr>
+        <tr><td><b>FUKO</b></td><td>Fakty – Uczucia – Konsekwencje – Oczekiwania. Feedback korygujący; bardziej naturalne po polsku.</td></tr>
+        <tr><td><b>DESC</b></td><td>Describe – Express – Specify – Consequences. Dobre w środowisku międzynarodowym.</td></tr>
+        <tr><td><b>Feedforward</b></td><td>Rozmowa skierowana w przyszłość: co zrobimy następnym razem, jakie wsparcie potrzebne, po czym poznamy postęp. Przenosi rozmowę z winy na rozwiązania.</td></tr>
+        <tr><td><b>Feedback 360°</b></td><td>Ocena wyników i rozmowa okresowa + cele.</td></tr>
+      </table></div>
+      <p><b>Schemat rozmowy feedbackowej:</b> 1. Nazwij sytuację → 2. Opisz zachowanie → 3. Pokaż wpływ → 4. Zapytaj o perspektywę → 5. Ustal następny krok.</p>
+
+      <h3>Ocena pracowników</h3>
+      <p>Dobra ocena to nie wyrok — decyzja menedżerska oparta na danych i przykładach. Trzy obszary: <b>Wyniki</b> (realizacja celów, jakość, terminowość), <b>Zachowania</b> (współpraca, odpowiedzialność, komunikacja), <b>Rozwój</b> (kompetencje, potencjał, gotowość do nowych ról).</p>
+      <p class="exam"><b>Zasada:</b> pracownik nie powinien usłyszeć na ocenie niczego całkowicie nowego — ocena to ciągłość feedbacku, nie niespodzianka.</p>
+      <h4>Pułapki menedżera (5)</h4>
+      <p>niejasne cele · mikrozarządzanie · delegowanie bez uprawnień · feedback tylko negatywny · ocena „z pamięci” (wrażenie, nie fakty).</p>
+      <p class="tip"><b>5 zasad do zapamiętania:</b> Cel opisuje rezultat, nie aktywność · Zadanie ma właściciela, termin i standard · Deleguj razem z uprawnieniami i wsparciem · Feedback szybko, konkretnie, na faktach · Ocena jest ciągłością feedbacku.</p>
+    </div>
+
+    <!-- =============== WYKŁAD 5 =============== -->
+    <div class="lecture note" id="w5">
+      <div class="lecture-head"><div><div class="num">Wykład 5</div><h2>Rekrutacja i selekcja pracowników (+ nowelizacja: mobbing 2026)</h2></div></div>
+
+      <div class="def"><b>Dobór pracowników</b> – ciąg logicznie powiązanych działań: dotarcie do rynku pracy, zachęcenie kandydatów do aplikowania, pozyskanie odpowiednich osób, weryfikacja i zatrzymanie najlepiej dopasowanych. Zależy od wielkości organizacji, złożoności technik oraz specyfiki stanowiska.</div>
+      <h3>Dwie fazy doboru</h3>
+      <ul>
+        <li><b>Rekrutacja</b> – określenie potrzeb kadrowych, ustalenie profili kompetencyjnych i zawodowych, wyznaczenie kryteriów i przebiegu selekcji.</li>
+        <li><b>Selekcja</b> – wybór kandydatów określonymi metodami (rozmowy, testy). Proces kończy się decyzją o zatrudnieniu i podpisaniem umowy o pracę.</li>
+      </ul>
+
+      <h3>Rekrutacja wewnętrzna</h3>
+      <p>Przemieszczenia pracowników wewnątrz organizacji (awans, zmiana stanowiska, przekwalifikowanie). Formy: <b>nominacja</b> (bez formalnego procesu) lub <b>formalne otwarcie stanowiska</b> dla kandydatów wewnętrznych (zwiększa poczucie sprawiedliwości). Metody: prasa zakładowa, gabloty, tablice, radiowęzeł, intranet/system informatyczny.</p>
+      <div class="grid2">
+        <div class="def"><b>Zalety:</b> znajomość organizacji i kultury, wzrost motywacji, niższe koszty, większa lojalność, mniejsze ryzyko niedopasowania.</div>
+        <div class="def"><b>Wady:</b> zbyt duże wymagania wobec znanych osób, zawężenie pola wyboru, utrwalanie starych przyzwyczajeń, rywalizacja, brak „świeżej krwi”, ryzyko nietrafionego wyboru.</div>
+      </div>
+
+      <h3>Rekrutacja zewnętrzna</h3>
+      <p>Poszukiwanie kandydatów poza organizacją; szeroki obszar poszukiwań.</p>
+      <div class="grid2">
+        <div class="def"><b>Zalety:</b> większy wybór, dopływ „świeżej krwi”, nowe kwalifikacje, nowe elementy kultury, szansa na zmianę wizerunku.</div>
+        <div class="def"><b>Wady:</b> wysokie koszty, czasochłonność, konieczność wdrożenia, nieznajomość kultury, możliwy chaos, ryzyko nietrafionego wyboru.</div>
+      </div>
+
+      <h3>Selekcja – kryteria</h3>
+      <div class="def"><b>Selekcja</b> – ocena przydatności kandydatów i wybór osoby najlepiej dopasowanej; może zaczynać się od <b>preselekcji</b> (odrzucenie niespełniających najważniejszych wymogów).</div>
+      <p>Podział kryteriów: pozytywne i negatywne · podstawowe i uboczne · mierzalne i niemierzalne · ogólne i specyficzne · legalne i nielegalne.</p>
+      <ul>
+        <li><b>Pozytywne</b> – cechy niezbędne do objęcia stanowiska; <b>Negatywne</b> – eliminujące kandydata.</li>
+        <li><b>Mierzalne</b> – liczbowo/punktowo (staż, wykształcenie); <b>Niemierzalne</b> – trudne do ilościowej oceny (ambicja, odporność na stres).</li>
+        <li><b>Ogólne</b> – do pracy na stanowisku; <b>Specyficzne</b> – do konkretnego stanowiska.</li>
+        <li><b>Legalne</b> – zgodne z prawem; <b>Nielegalne</b> – mogą prowadzić do sankcji.</li>
+      </ul>
+      <p><b>O wyborze metod selekcji decydują:</b> rodzaj i szczebel stanowiska, cechy do zmierzenia, wielkość firmy, środki, czas, kwalifikacje osób prowadzących, liczba kandydatów.</p>
+
+      <h3>Metody selekcji</h3>
+      <h4>Analiza dokumentów aplikacyjnych</h4>
+      <p>Najczęstsza metoda; wstępna ocena spełnienia wymagań formalnych. <b>Zalety:</b> prostota, niski koszt, dowolny czas, brak udziału kandydatów. <b>Wady:</b> niepełne/nieprawdziwe dane, konieczność weryfikacji innymi metodami.</p>
+      <h4>Wywiad (rozmowa kwalifikacyjna)</h4>
+      <p><b>Główna metoda selekcji</b>, ale czasochłonna, wymaga przygotowania. Ocenia się treść wypowiedzi oraz: łatwość kontaktu, sposób wypowiadania się, mowę ciała, prezentację informacji, pewność siebie, motywację, wygląd.</p>
+      <p><b>Podział rozmów</b> wg: rodzaju pytań, klimatu, zakresu informacji, formalizacji, liczby kandydatów, liczebności komisji.</p>
+      <ul>
+        <li><b>Wg pytań:</b> biograficzne · planowane przez odniesienie do czynników oceny · ustrukturalizowane behawioralne (o wcześniejsze zachowania/osiągnięcia) · ustrukturalizowane psychometryczne (cechy i zdolności).</li>
+        <li><b>Wg klimatu:</b> komfortowe (ograniczają stres) · stresowe (elementy wyprowadzające z równowagi).</li>
+        <li><b>Wg zakresu:</b> wstępne (eliminacja) · pogłębione (analiza kwalifikacji).</li>
+        <li><b>Wg formalizacji:</b> ustrukturalizowane · niestrukturalizowane · kompleksowe.</li>
+        <li><b>Wg liczby kandydatów:</b> indywidualne · grupowe. <b>Wg komisji:</b> indywidualne · zespołowe · przeprowadzane kolejno.</li>
+      </ul>
+      <p><b>5 części rozmowy:</b> wprowadzenie → zebranie informacji o kandydacie → informacja o organizacji → odpowiedzi na pytania kandydata → zakończenie. Prowadzący: profesjonalizm, brak przenoszenia własnych problemów, brak faworyzowania osób atrakcyjnych fizycznie, czujność na manipulację.</p>
+      <h4>Testy selekcyjne</h4>
+      <p>Badanie cech: zdolności, predyspozycji, umiejętności psychicznych i fizycznych; określają występowanie cech i ich natężenie; bardziej obiektywna ocena. Rodzaje: <b>psychologiczne, wiedzy, umiejętności, próbki pracy i symulacje, psychometryczne, medyczne.</b></p>
+      <h4>Referencje</h4>
+      <p>Opinie byłego pracodawcy. Potwierdzają m.in.: zajmowane stanowisko, powód odejścia, wysokość wynagrodzenia, przestrzeganie regulaminu. Źródło weryfikacji wiarygodności dokumentów.</p>
+      <h4>Assessment Center (ośrodek/centrum oceny)</h4>
+      <div class="def"><b>Assessment Center</b> – wszechstronne, kompleksowe badanie predyspozycji kandydatów; wyłonienie najlepiej spełniających wymagania spośród kilku/kilkunastu osób. Wymaga dokładnej analizy i opisu stanowiska. Kandydaci wykonują zadania, oceniani przez kompetentnych <b>asesorów</b>.</div>
+      <p><b>Zalety:</b> wysoka trafność, wysoka rzetelność, skuteczność decyzji kadrowych. <b>Wada:</b> wysokie koszty → stosowane głównie przy stanowiskach kierowniczych / wysokiej klasy specjalistach.</p>
+      <p><b>Techniki:</b> wywiady, koszyk zadań (in-basket), prezentacja pisemna/ustna, pisemna i grupowa analiza przypadku, poszukiwanie faktów, odgrywanie ról, grupowa dyskusja. <b>Dodatkowe narzędzia:</b> arkusz biodanych, gry biznesowe, testy psychologiczne i wiedzy, ćwiczenia „papier i ołówek”.</p>
+      <p><b>Etapy konstruowania AC:</b> analiza stanowiska i wymagań → cel i grupa docelowa → zdefiniowanie zachowań i kryteriów → projekt technik pomiaru → program z komplementarnych technik symulacyjnych. <b>Przebieg:</b> powołanie i szkolenie asesorów → pilotaż → badanie i pomiar → raport końcowy → ocena całościowa → feedback → ocena skuteczności programu.</p>
+
+      <h3>Nowelizacja Kodeksu pracy – mobbing (marzec 2026)</h3>
+      <p>25 marca 2026 r. – pierwsze czytanie rządowego projektu nowelizacji w Sejmie. Obecne przepisy krytykowane (pracownicy wygrywają zaledwie ~10% spraw o mobbing).</p>
+      <ul>
+        <li><b>Nowa definicja – liczy się skutek, nie intencja.</b> Mobbing to nękanie <b>uporczywe i powtarzalne</b> (stałe lub nawracające); incydentalne zachowania wykluczone (mogą być ścigane jako naruszenie dóbr osobistych).</li>
+        <li><b>Trzy formy przemocy:</b> fizyczna, werbalna, pozawerbalna (gesty, izolowanie od zespołu, ośmieszanie). Katalog: zaniżanie oceny przydatności zawodowej, rozsiewanie plotek, utrudnianie wykonywania obowiązków.</li>
+        <li><b>Odszkodowania:</b> minimum <b>sześciokrotność minimalnego wynagrodzenia</b> (w 2026 r. ponad 28 tys. zł; propozycje nawet 12-krotności). Koniec z potrącaniem kwot z ZUS (np. zasiłków) – ofiara dostaje pełną zasądzoną kwotę.</li>
+        <li><b>Odpowiedzialność osobista sprawcy:</b> jeśli pracodawca udowodni, że zrobił wszystko, by zapobiec (procedury, szkolenia), ofiara może pozwać bezpośrednio <b>mobbera</b> (płaci z własnej kieszeni).</li>
+        <li><b>Co NIE jest mobbingiem:</b> uzasadniona, merytoryczna krytyka we właściwej formie; sytuacje stresowe niewymierzone w osobę (np. zwolnienia grupowe z sytuacji firmy).</li>
+        <li><b>Nowe obowiązki firm:</b> firmy zatrudniające <b>co najmniej 9 osób</b> muszą mieć sformalizowany dokument wewnętrzny o przeciwdziałaniu mobbingowi; mniejsze – jasno komunikować reguły ochrony.</li>
+      </ul>
+    </div>
+
+    <!-- =============== WYKŁAD 6 =============== -->
+    <div class="lecture note" id="w6">
+      <div class="lecture-head"><div><div class="num">Wykład 6</div><h2>Testy psychologiczne i modele: Belbin · Blanchard · Holland</h2></div></div>
+      <p class="exam"><b>Zasada nadrzędna:</b> wynik testu to <b>hipoteza do sprawdzenia, a nie wyrok</b> o człowieku. Diagnoza nie zastępuje rozmowy — porządkuje obserwacje. Łączymy wyniki z obserwacją pracy, rozmową rozwojową i feedbackiem.</p>
+      <p>Po co diagnoza w zespole: lepszy podział zadań, mniej konfliktów ról, trafniejszy feedback, świadomy rozwój, większa motywacja.</p>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Narzędzie</th><th>Na jakie pytanie odpowiada</th></tr>
+        <tr><td><b>Belbin</b></td><td>Jaką rolę ktoś najchętniej przyjmuje w pracy zespołowej?</td></tr>
+        <tr><td><b>Blanchard</b></td><td>Jakiego stylu przywództwa wymaga konkretne zadanie i etap rozwoju pracownika?</td></tr>
+        <tr><td><b>Holland (RIASEC)</b></td><td>Jakie typy aktywności i środowisk pracy wzmacniają motywację?</td></tr>
+      </table></div>
+
+      <h3>Belbin – role zespołowe (9)</h3>
+      <p>Model opisuje preferowane wkłady w pracę zespołu (nie chodzi o „komplet etykiet”, lecz o <b>równowagę</b> potrzebnych zachowań):</p>
+      <ul>
+        <li><b>Plant</b> – kreatywność (pomysły)</li>
+        <li><b>Monitor Evaluator</b> – ocena, krytyczna analiza</li>
+        <li><b>Specialist</b> – wiedza ekspercka</li>
+        <li><b>Shaper</b> – energia, napęd</li>
+        <li><b>Implementer</b> – wdrażanie</li>
+        <li><b>Completer Finisher</b> – jakość, domykanie</li>
+        <li><b>Coordinator</b> – koordynacja</li>
+        <li><b>Teamworker</b> – relacje</li>
+        <li><b>Resource Investigator</b> – kontakty zewnętrzne</li>
+      </ul>
+      <p><b>W praktyce:</b> dobór składu, podział zadań wg naturalnego wkładu, zrozumienie konfliktów (np. szybkie działanie vs analiza, jakość vs tempo), rozwój (uczenie współpracy z brakującymi rolami). <b>Ryzyko:</b> nie przypisywać roli na stałe – sytuacja, zadanie i doświadczenie zmieniają zachowanie.</p>
+
+      <h3>Blanchard – przywództwo sytuacyjne (style S1–S4)</h3>
+      <p>Styl lidera zależy od <b>poziomu kompetencji i zaangażowania w konkretnym zadaniu</b>. Dwie osie: kierowanie (ile instrukcji/kontroli) i wsparcie (ile rozmowy/zachęty).</p>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Styl</th><th>Charakterystyka</th><th>Poziom rozwoju</th></tr>
+        <tr><td><b>S1 Instruowanie</b></td><td>dużo kierowania, mało wsparcia</td><td><b>D1</b> niski poziom kompetencji, wysoka motywacja</td></tr>
+        <tr><td><b>S2 Konsultowanie/Coaching</b></td><td>dużo kierowania, dużo wsparcia</td><td><b>D2</b> rosnące kompetencje, spadek pewności</td></tr>
+        <tr><td><b>S3 Wspieranie</b></td><td>mało kierowania, dużo wsparcia</td><td><b>D3</b> dobre kompetencje, wahanie zaangażowania</td></tr>
+        <tr><td><b>S4 Delegowanie</b></td><td>mało kierowania, mało wsparcia</td><td><b>D4</b> wysokie kompetencje, wysokie zaangażowanie</td></tr>
+      </table></div>
+      <p class="exam"><b>Kluczowe:</b> nie delegujemy „osobie”, tylko osobie <b>w odniesieniu do konkretnego zadania</b>. Przykład: pracownik może być D4 w obsłudze klienta, ale D1 w pracy z nowym systemem CRM — styl lidera zmienia się wraz z zadaniem.</p>
+
+      <h3>Holland – typy RIASEC</h3>
+      <p>Model preferencji zawodowych i środowisk sprzyjających motywacji:</p>
+      <ul>
+        <li><b>R – Realistic</b> – praktyczne działanie</li>
+        <li><b>I – Investigative</b> – analiza i badanie</li>
+        <li><b>A – Artistic</b> – twórczość</li>
+        <li><b>S – Social</b> – pomaganie i uczenie</li>
+        <li><b>E – Enterprising</b> – wpływ i przedsiębiorczość</li>
+        <li><b>C – Conventional</b> – porządek i procedury</li>
+      </ul>
+      <p><b>Zastosowanie:</b> rekrutacja/onboarding (jakie środowisko będzie naturalne), motywowanie (dobór zadań), ścieżki rozwoju (role hybrydowe). <b>Ograniczenie:</b> Holland nie mówi, kto „lepszy” – pokazuje preferencje do konfrontacji z kompetencjami i celami organizacji.</p>
+
+      <h3>Etyka i ryzyka stosowania testów</h3>
+      <p>Najczęstszy błąd: zamiana narzędzia rozwojowego w narzędzie selekcji i etykietowania. Zasady: <b>poufność</b> · <b>dobrowolność</b> (jasny cel diagnozy) · <b>walidacja</b> (jakość psychometryczna) · <b>brak dyskryminacji</b> (wynik nie może być podstawą wykluczenia z awansu/projektu) · <b>kontekst</b> (kultura, relacje, presja czasu, rodzaj zadania).</p>
+      <p class="tip">Połączenie trzech narzędzi: 1) Holland – co przyciąga człowieka? 2) Belbin – jaki wkład w grupie? 3) Blanchard – jakiego wsparcia wymaga teraz?</p>
+    </div>
+
+    <!-- =============== WYKŁAD 7 =============== -->
+    <div class="lecture note" id="w7">
+      <div class="lecture-head"><div><div class="num">Wykład 7</div><h2>Umowy w relacji pracownik–pracodawca</h2></div></div>
+      <p class="exam"><b>Zasada nadrzędna:</b> o charakterze umowy decyduje <b>treść i sposób wykonywania pracy, a nie jej nazwa</b>. Klucz: czy występuje podporządkowanie, stałe miejsce i czas pracy oraz osobiste wykonywanie obowiązków?</p>
+
+      <h3>Mapa form współpracy</h3>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Forma</th><th>Charakter</th><th>Przykład</th></tr>
+        <tr><td><b>Umowa o pracę</b></td><td>stosunek pracy, wysoka ochrona (Kodeks pracy)</td><td>recepcjonistka, stały specjalista</td></tr>
+        <tr><td><b>Umowa zlecenia</b></td><td>umowa <b>starannego działania</b> – liczy się wykonywanie czynności</td><td>hostessa, obsługa konferencji</td></tr>
+        <tr><td><b>Umowa o dzieło</b></td><td>umowa <b>rezultatu</b> – liczy się konkretny efekt do odbioru</td><td>projekt logo, raport</td></tr>
+        <tr><td><b>Kontrakt B2B</b></td><td>współpraca dwóch przedsiębiorców, samodzielność i ryzyko</td><td>konsultant/IT z własną działalnością</td></tr>
+      </table></div>
+
+      <h3>Umowa o pracę – cechy stosunku pracy</h3>
+      <ul>
+        <li>praca wykonywana <b>osobiście</b> (nie można wysłać zastępcy),</li>
+        <li><b>podporządkowanie</b> kierownictwu,</li>
+        <li>miejsce i czas wyznaczone przez pracodawcę,</li>
+        <li>wynagrodzenie za pracę,</li>
+        <li>prawo do urlopu i BHP.</li>
+      </ul>
+      <h4>Rodzaje umów o pracę</h4>
+      <p><b>Okres próbny</b> (sprawdzenie kwalifikacji, np. 3 miesiące) · <b>Czas określony</b> (do ustalonego terminu, np. projekt 12 mies.) · <b>Czas nieokreślony</b> (najbardziej stabilna forma). Im bardziej stałe i powtarzalne zapotrzebowanie na pracę, tym mocniejsze uzasadnienie stabilniejszej formy.</p>
+
+      <h3>Umowy cywilnoprawne i B2B</h3>
+      <div class="grid2">
+        <div class="def"><b>Zlecenie:</b> staranne działanie, większa elastyczność niż etat, brak typowego urlopu pracowniczego.</div>
+        <div class="def"><b>Dzieło:</b> rezultat, wykonawca sam organizuje pracę, wynagrodzenie za efekt.</div>
+      </div>
+      <div class="def"><b>B2B:</b> samodzielność (wykonawca organizuje czas, miejsce, sposób pracy), <b>ryzyko gospodarcze</b> (sam rozlicza podatki, składki, koszty – faktura), <b>ryzyko pozorności</b> (jeśli B2B wygląda jak etat, może zostać zakwestionowane).</div>
+
+      <h3>Umowy i klauzule dodatkowe</h3>
+      <p><b>Poufność / NDA</b> (ochrona danych, strategii, know-how) · <b>Zakaz konkurencji</b> · <b>Odpowiedzialność materialna</b> (mienie powierzone: kasa, sprzęt, towar) · <b>Umowa szkoleniowa</b> (zasady finansowania rozwoju).</p>
+
+      <h3>Porównanie cech</h3>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Kryterium</th><th>Praca</th><th>Zlecenie</th><th>Dzieło</th><th>B2B</th></tr>
+        <tr><td>Charakter</td><td>stosunek pracy</td><td>czynności</td><td>rezultat</td><td>usługa</td></tr>
+        <tr><td>Podporządkowanie</td><td>wysokie</td><td>ograniczone</td><td>brak</td><td>brak</td></tr>
+        <tr><td>Urlop</td><td>tak</td><td>nie</td><td>nie</td><td>kontraktowo</td></tr>
+        <tr><td>Ryzyko</td><td>pracodawca</td><td>mieszane</td><td>wykonawca</td><td>przedsiębiorca</td></tr>
+      </table></div>
+      <h4>Najczęstsze błędy</h4>
+      <p>zlecenie zamiast etatu (gdy stałe godziny i kierownictwo) · dzieło bez dzieła (gdy brak konkretnego efektu) · fikcyjne B2B (gdy współpraca wygląda jak etat) · brak precyzyjnych zapisów. Dobra praktyka: <b>krótki test podporządkowania</b> przed podpisaniem umowy.</p>
+
+      <h3>Wzór umowy o pracę – elementy</h3>
+      <p>Dane pracodawcy (siedziba, REGON-PKD) i pracownika; data zawarcia; rodzaj umowy (okres próbny / czas określony / nieokreślony). Warunki zatrudnienia: <b>rodzaj pracy</b> (stanowisko/funkcja/zawód), <b>miejsce wykonywania pracy</b>, <b>wymiar czasu pracy</b>, <b>wynagrodzenie</b> (składniki), inne warunki, limit godzin ponadwymiarowych (dodatek – art. 151¹ §1 KP). Dodatkowo: dzień rozpoczęcia pracy, przyczyny zawarcia umowy (art. 29 §1¹ KP), podpisy stron.</p>
+    </div>
+
+    <!-- =============== WYKŁAD 8 =============== -->
+    <div class="lecture note" id="w8">
+      <div class="lecture-head"><div><div class="num">Wykład 8</div><h2>Sytuacje problematyczne: konflikt, obawa przed zmianą, struktury nieformalne</h2></div></div>
+      <p>Menedżer zarządza nie tylko planowaniem i kontrolą, ale też relacjami, emocjami, interesami i znaczeniami. Dojrzałość = diagnoza, rozmowa i świadome działanie, a nie ignorowanie napięć.</p>
+
+      <h3>Część I — Konflikt</h3>
+      <div class="def"><b>Konflikt</b> – sytuacja, w której strony <b>postrzegają</b> swoje cele, interesy, wartości lub sposoby działania jako sprzeczne. Słowo „postrzegają” jest kluczowe — konflikt nie zawsze wynika z obiektywnej sprzeczności (źródłem może być brak informacji, błędna interpretacja, uprzedzenia, niejasny podział odpowiedzialności).</div>
+      <div class="grid2">
+        <div class="def"><b>Konflikt destrukcyjny:</b> spadek zaufania, podziały, personalne ataki, blokowanie zadań, rotacja.</div>
+        <div class="def"><b>Konflikt konstruktywny:</b> ujawnia błędy organizacyjne, pobudza kreatywność, doprecyzowuje cele, pozwala porównać perspektywy, prowadzi do lepszych decyzji.</div>
+      </div>
+      <h4>Źródła konfliktów</h4>
+      <p><b>zadaniowe</b> (sposób pracy, priorytety) · <b>kompetencyjne</b> (kto za co odpowiada) · <b>interpersonalne</b> (charaktery, style komunikacji) · <b>wartości</b> (co słuszne/etyczne) · <b>o zasoby</b> (czas, budżet, ludzie, informacje, uwaga przełożonego).</p>
+      <h4>Etapy rozwoju konfliktu</h4>
+      <p>1. Ukryte napięcie (dyskomfort, ironia, wycofanie) → 2. Ujawnienie (krytyka, odmowa współpracy, skarga) → 3. Eskalacja (obrona pozycji, emocje, koalicje) → 4. Utrwalenie („my” kontra „oni”) → 5. Rozwiązanie albo rozpad współpracy.</p>
+      <h4>Style reagowania na konflikt (5)</h4>
+      <ul>
+        <li><b>Unikanie</b> – chwilowo ogranicza napięcie, ale utrwala problem.</li>
+        <li><b>Dostosowanie się</b> – chroni relację, buduje frustrację.</li>
+        <li><b>Rywalizacja</b> – przydatna w kryzysie, szkodliwa jako stały styl.</li>
+        <li><b>Kompromis</b> – praktyczny, nie zawsze najlepszy.</li>
+        <li><b>Współpraca</b> – najbardziej dojrzała, wymaga czasu, zaufania i komunikacji.</li>
+      </ul>
+      <p><b>Rola menedżera:</b> nie stawać automatycznie po jednej stronie (najpierw diagnoza), oddzielać fakty od interpretacji, doprowadzić do rozmowy o realnych interesach, ustalić zasady współpracy i je monitorować, pytać „co zmienić, by problem nie wracał?”.</p>
+
+      <h3>Część II — Obawa przed zmianą</h3>
+      <p>Dla zarządu zmiana = rozwój/przewaga/efektywność; dla pracowników = niepewność, utrata kompetencji, pozycji lub kontroli. <b>Opór nie musi być złą wolą</b> — często to naturalna reakcja na utratę przewidywalności.</p>
+      <h4>Dlaczego pracownicy boją się zmian</h4>
+      <p>lęk przed utratą kompetencji (ekspert staje się początkującym) · lęk przed utratą kontroli · obawa przed większym obciążeniem · brak zaufania do kierownictwa · brak informacji (niepewność rodzi plotki) · naruszenie interesów grupowych i nieformalnych pozycji.</p>
+      <div class="grid2">
+        <div class="def"><b>Opór jawny:</b> otwarta krytyka, protesty, odmowa udziału, publiczne kwestionowanie decyzji.</div>
+        <div class="def"><b>Opór ukryty:</b> odkładanie zadań, praca „po staremu”, bierna obecność na szkoleniach, ironiczne komentarze, przekonywanie innych, że zmiana się nie uda.</div>
+      </div>
+      <div class="grid2">
+        <div class="def"><b>Opór racjonalny:</b> konkretne argumenty, brak zasobów, błędy harmonogramu — wymaga danych, analizy i korekty planu.</div>
+        <div class="def"><b>Opór emocjonalny:</b> lęk, zmęczenie, poczucie utraty bezpieczeństwa, wcześniejsze doświadczenia — wymaga rozmowy, zaufania i wsparcia.</div>
+      </div>
+      <h4>Jak zarządzać obawą przed zmianą (4 dźwignie)</h4>
+      <p><b>Sens</b> (jaki problem rozwiązujemy, co jeśli nic nie zmienimy) · <b>Udział</b> (zaproszenie do identyfikacji ryzyk i barier) · <b>Wsparcie</b> (szkolenia, instrukcje, czas na naukę) · <b>Konsekwencja</b> (od kiedy obowiązują zasady, jak oceniane wyniki).</p>
+      <p><b>Błędy menedżerów przy zmianie:</b> zbyt późne informowanie / komunikacja tylko formalna · ignorowanie emocji · brak udziału pracowników · przeciążenie · brak szkoleń i czasu · niespójność deklaracji z działaniami.</p>
+
+      <h3>Część III — Struktury nieformalne</h3>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Struktura formalna</th><th>Struktura nieformalna</th></tr>
+      <tr><td>schemat organizacyjny, stanowiska i zależności służbowe, zakresy obowiązków, regulaminy — jak organizacja <b>powinna</b> działać</td><td>relacje, sympatie i zaufanie, nieformalni liderzy, kanały informacji, koalicje wpływów — jak organizacja <b>naprawdę</b> działa</td></tr></table></div>
+      <p><b>Przejawy:</b> nieformalni liderzy (wpływ bez funkcji), grupy koleżeńskie, nieformalne kanały informacji (rozmowy korytarzowe, komunikatory), koalicje interesów.</p>
+      <div class="grid2">
+        <div class="def"><b>Funkcje pozytywne:</b> przyspieszają komunikację, wzmacniają integrację i przynależność, pomagają nowym poznać realne zasady, ułatwiają rozwiązywanie problemów, pozwalają menedżerowi rozpoznać nastroje.</div>
+        <div class="def"><b>Skutki negatywne:</b> plotki (przy braku oficjalnej komunikacji), blokowanie zmian przez wpływowych, wykluczanie spoza grupy, podwójne standardy, osłabianie autorytetu menedżera.</div>
+      </div>
+      <p><b>Jak zarządzać:</b> obserwować, kto ma realny wpływ; włączać nieformalnych liderów w procesy zmian; komunikować jasno, wcześnie i konsekwentnie (ograniczać plotki); dbać o sprawiedliwość (prywatne sympatie ≠ ocena pracy); budować kulturę otwartości.</p>
+
+      <h3>Część IV — Wspólne mechanizmy</h3>
+      <p>Konflikt, opór i struktury nieformalne łączą: <b>komunikacja</b> (niejasność zwiększa napięcie) · <b>zaufanie</b> · <b>poczucie sprawiedliwości</b> · <b>potrzeba wpływu</b> (bycia uczestnikiem decyzji) · <b>emocje</b> (organizacja nie jest systemem wyłącznie racjonalnym).</p>
+      <p><b>Kompetencje menedżera:</b> diagnozowanie źródeł i aktywne słuchanie · komunikowanie trudnych decyzji jasno i uczciwie · mediowanie i ograniczanie eskalacji · budowanie zaufania · prowadzenie zmian i egzekwowanie zasad · podejmowanie decyzji przy napięciu i niepełnych informacjach.</p>
+      <p class="tip"><b>Wnioski:</b> konflikt nie zawsze jest negatywny; opór często wynika z lęku, nie złej woli; struktury nieformalne istnieją w każdej organizacji; brak komunikacji prawie zawsze zwiększa napięcie; skuteczność = empatia + analiza + konsekwencja.</p>
+    </div>
+
+    <!-- =============== ZARZĄDZANIE RYZYKIEM =============== -->
+    <div class="lecture note" id="wr">
+      <div class="lecture-head"><div><div class="num">Materiał dodatkowy (27.03)</div><h2>Zarządzanie ryzykiem</h2></div></div>
+      <div class="def"><b>Ryzyko</b> – niepewne zdarzenie, które jeśli wystąpi, ma pozytywny lub negatywny wpływ na jeden lub więcej celów projektu: <b>zakres, harmonogram (czas), koszt, jakość</b> (wg PMBOK). Wg PN-ISO 31000: <b>wpływ niepewności na cele</b>.</div>
+      <ul>
+        <li>Ryzyko to możliwość wystąpienia niepożądanego zdarzenia; jego pojawienie ma negatywny wpływ na produkt, proces, postrzeganie przez klientów/użytkowników.</li>
+        <li>Ryzyko może, ale nie musi wystąpić (niepewność). Prawdopodobieństwo zwykle trudne do oszacowania ilościowego — często używamy miar <b>jakościowych</b> (znikome, duże itp.), a nie ilościowych.</li>
+        <li>Niepewność w krótszych okresach przyjmuje postać ryzyka; ryzyko = skonkretyzowana niepewność (czasem stosowane zamiennie).</li>
+      </ul>
+      <p class="exam"><b>PROBLEM</b> = ryzyko zmaterializowane (wydarzenie niespodziewane, które już wystąpiło). Nie ma jednej uniwersalnej definicji ryzyka — nie jest ono jednorodne.</p>
+
+      <h3>Źródła ryzyka w przedsiębiorstwie</h3>
+      <p>Analiza w warstwach otoczenia: <b>otoczenie dalsze (PEST)</b> – czynniki środowiskowe, ekonomiczne, polityczne, społeczne, technologiczne; <b>otoczenie bliższe</b> – konkurenci, odbiorcy, klienci, dostawcy; <b>przedsiębiorstwo</b> – czynniki organizacyjne, prawne, finansowe. (Źródło: A. Adamska, SGH).</p>
+      <h3>Kategorie ryzyk – RBS (Risk Breakdown Structure)</h3>
+      <p>Przykładowe kategorie: <b>techniczne</b> (wymagania, technologie, jakość), <b>zewnętrzne</b> (dostawcy, prawo, konkurencja), <b>organizacyjne</b> (zasoby, finanse, priorytety), <b>zarządzanie</b> (szacowanie, kontrola, motywacja, komunikacja).</p>
+
+      <h3>Zarządzanie ryzykiem – cechy (wg ISO 31000)</h3>
+      <ul>
+        <li>Tworzy i chroni wartość – wspiera skuteczne osiąganie celów organizacji.</li>
+        <li>Jest integralną częścią wszystkich procesów (na poziomie strategicznym, taktycznym, operacyjnym) – nie jest wydzieloną strukturą.</li>
+        <li>Jest elementem podejmowania decyzji – ryzyko determinuje kształt, zakres i formę decyzji.</li>
+        <li>Jednoznacznie odnosi się do niepewności.</li>
+      </ul>
+
+      <h3>Macierz ryzyka</h3>
+      <p>Ocena ryzyka = <b>prawdopodobieństwo × skutek (wpływ)</b>. Macierz pozwala klasyfikować ryzyka jako wysokie / średnie / niskie. Im wyższe prawdopodobieństwo i dotkliwszy skutek, tym wyższy poziom ryzyka (i priorytet reakcji). Macierz obejmuje zagrożenia i szanse (negatywne i pozytywne skutki).</p>
+      <h3>Podstawowa ocena ryzyka – pytania</h3>
+      <p>Jakie są potencjalne korzyści? straty? Jakie prawdopodobieństwo porażki? Kiedy ryzyko może wystąpić? Czy korzyści warte są podjęcia ryzyka? Jakie koszty i następstwa planowanej reakcji? Co, jeśli strategia reakcji zawiedzie?</p>
+
+      <h3>Etapy procesu zarządzania ryzykiem</h3>
+      <ol style="padding-left:20px">
+        <li>Analiza czynników ryzyka</li>
+        <li><b>Identyfikacja ryzyka</b></li>
+        <li><b>Kwantyfikacja (analiza/ocena)</b> – jakościowa i ilościowa ocena ryzyk</li>
+        <li>Ocena akceptowalności ekspozycji na ryzyko</li>
+        <li>Działania wobec poszczególnych rodzajów ryzyka (kontrola fizyczna i finansowa)</li>
+        <li>Monitorowanie i analiza procesu oraz rezultatów</li>
+      </ol>
+      <p>Proces wg PMBOK: stwórz plan zarządzania ryzykiem → zidentyfikuj ryzyka (rejestr ryzyk) → analizuj (ocena jakościowa i ilościowa) → zaplanuj reakcje (plan reakcji, modyfikacje umów/planów) → monitoruj i kontroluj ryzyka.</p>
+
+      <h3>Strategie reakcji na ryzyko (zagrożenia)</h3>
+      <div class="tbl-wrap"><table class="tbl"><tr><th>Strategia</th><th>Opis</th></tr>
+        <tr><td><b>Unikanie</b></td><td>odstąpienie od projektu lub radykalna zmiana podejścia</td></tr>
+        <tr><td><b>Transfer (przeniesienie)</b></td><td>gwarancja, ubezpieczenie – przeniesienie ryzyka na inny podmiot</td></tr>
+        <tr><td><b>Łagodzenie / redukcja</b></td><td>obniżenie poziomu ryzyka, zmniejszenie wpływu, akcje wyprzedzające i działania zapobiegawcze</td></tr>
+        <tr><td><b>Akceptacja</b></td><td><b>bierna</b> (brak działań) lub <b>czynna</b> – rezerwy projektowe: finansowe, czasowe, zasobowe; plany awaryjne / odwrotu oraz obejścia</td></tr>
+      </table></div>
+
+      <h3>Dokumentowanie ryzyka – rejestr / karta ryzyka</h3>
+      <p>Elementy: ID (identyfikator hierarchiczny) · nazwa skrócona · poziom organizacyjny (strategiczny/taktyczny/operacyjny) · zgłaszający · data otwarcia i zamknięcia · określenie ryzyka (warunek–konsekwencje) · zakres (obszar wpływu) · <b>prawdopodobieństwo</b> [0..1] · <b>wpływ</b> [1..10] · <b>narażenie = prawdopodobieństwo × wpływ</b> · plan postępowania z ryzykiem (harmonogram) · plan awaryjny · <b>właściciel ryzyka</b> (osoba odpowiedzialna za monitorowanie).</p>
+    </div>
+
+  </section>
+
+  <!-- ===================== TEST VIEW ===================== -->
+  <section class="view" id="view-test"></section>
+
+  <!-- ===================== REVIEW VIEW ===================== -->
+  <section class="view" id="view-review"></section>
+</main>
+
+<div class="toast" id="toast"></div>
+<footer>Materiał edukacyjny wygenerowany na podstawie wykładów 1–8, materiału o zarządzaniu ryzykiem oraz wzoru umowy o pracę. Powodzenia na egzaminie! 🍀</footer>
+
+<script>
+/* ============================================================
+   DANE: PYTANIA
+   ============================================================ */
+const QUESTIONS = [
+/* ====================== WYKŁAD 1 ====================== */
+{id:'w1q1',lec:'w1',q:`Co oznacza, że "zespół jest systemem"?`,
+ options:[`Funkcjonuje poprzez integrację osób oraz instrumentów pracy`,`Każdy pracownik działa całkowicie niezależnie`,`Zespół zawsze liczy ponad 10 osób`,`System wyklucza rolę kierownika`],
+ correct:[0],explain:`Zespół jako system funkcjonuje przez integrację ludzi i instrumentów pracy — efekty zależą głównie od ludzi i jakości ich zadań.`},
+{id:'w1q2',lec:'w1',q:`Które funkcje należą do procesu KIEROWANIA wg klasycznego ujęcia? (wielokrotny wybór)`,
+ options:[`Planowanie`,`Organizowanie`,`Przewodzenie / motywowanie`,`Kontrolowanie`],
+ correct:[0,1,2,3],explain:`Kierowanie to proces planowania, organizowania, przewodzenia (motywowania) i kontrolowania działalności członków zespołu oraz wykorzystywania zasobów.`},
+{id:'w1q3',lec:'w1',q:`Jak w szkole klasycznej postrzegano pracownika?`,
+ options:[`Jako homo economicus — narzędzie, "mówiącą maszynę"`,`Jako partnera w podejmowaniu decyzji`,`Jako twórczą jednostkę dążącą do samorealizacji`,`Jako członka nieformalnej grupy`],
+ correct:[0],explain:`Szkoła klasyczna widziała człowieka przez pryzmat produkcji — jako homo economicus; doskonaliła relacje człowiek–maszyna, zapominając o relacji człowiek–człowiek.`},
+{id:'w1q4',lec:'w1',q:`Na czym polega istota tayloryzmu?`,
+ options:[`Doskonalenie podziału pracy tak, aby każdy wykonywał jedną czynność do perfekcji`,`Pełna autonomia pracownika w wyborze metody pracy`,`Rotacja pracowników między wszystkimi stanowiskami`,`Rezygnacja z bodźców finansowych`],
+ correct:[0],explain:`Taylor twierdził, że najlepszą drogą do wzrostu efektywności jest doskonalenie podziału pracy — każdy pracownik wykonuje jedną operację, którą opanowuje do perfekcji.`},
+{id:'w1q5',lec:'w1',q:`Akordowy system wynagrodzeń (wprowadzony przez Taylora) oznacza, że wynagrodzenie zależy od:`,
+ options:[`Ilości wykonanych jednostek / sztuk`,`Liczby przepracowanych godzin`,`Stażu pracy`,`Wykształcenia pracownika`],
+ correct:[0],explain:`System akordowy wiąże wynagrodzenie z liczbą wytworzonych jednostek (wydajnością), a nie z czasem pracy.`},
+{id:'w1q6',lec:'w1',q:`Czym był chronometraż w systemie Taylora?`,
+ options:[`Rozkładaniem czynności na drobne elementy i mierzeniem czasu ich wykonania`,`Systemem premiowania za staż`,`Metodą rekrutacji kierowników`,`Klasyfikacją 14 zasad zarządzania`],
+ correct:[0],explain:`Chronometraż polegał na szczegółowym badaniu czynności, rozkładaniu ich na elementy i pomiarze czasu, by wydawać racjonalne instrukcje i optymalizować efektywność.`},
+{id:'w1q7',lec:'w1',q:`W systemie "kija i marchewki" Taylora żółta kartka oznaczała:`,
+ options:[`Ostrzeżenie, że praca nie spełnia standardów`,`Najwyższą nagrodę finansową`,`Awans na stanowisko kierownicze`,`Zgodę na urlop`],
+ correct:[0],explain:`Żółta kartka była ostrzeżeniem (praca poniżej norm) — wiązała się z monitoringiem, przeniesieniem do gorzej płatnej pracy lub zwolnieniem; biała oznaczała dobry wynik i wysokie wynagrodzenie.`},
+{id:'w1q8',lec:'w1',q:`Połącz następców Taylora z ich wkładem — które przyporządkowania są poprawne? (wielokrotny wybór)`,
+ options:[`Henry Gantt — wykresy porównujące planowany i faktyczny przebieg prac`,`Frank i Lillian Gilbreth — klasyfikacja ruchów elementarnych`,`Karol Adamiecki — harmonogramy i metody planowania pracy`,`Max Weber — akordowy system wynagrodzeń`],
+ correct:[0,1,2],explain:`Gantt — wykresy, Gilbrethowie — ruchy elementarne, Adamiecki — harmonogramy. Weber jest twórcą biurokratycznego modelu organizacji, nie systemu akordowego.`},
+{id:'w1q9',lec:'w1',q:`Henri Fayol jako pierwszy określił funkcje kierownicze. Ile zasad zarządzania sformułował?`,
+ options:[`14 zasad`,`4 zasady`,`5 zasad`,`81 zasad`],
+ correct:[0],explain:`Fayol sformułował 14 zasad zarządzania (m.in. podział pracy, autorytet, dyscyplina, jedność rozkazodawstwa, esprit de corps).`},
+{id:'w1q10',lec:'w1',q:`Które cechy charakteryzują biurokratyczny model organizacji wg Maxa Webera? (wielokrotny wybór)`,
+ options:[`Wyraźny podział pracy — stanowiska zajmowane przez ekspertów`,`Hierarchia stanowisk i linia podporządkowania`,`Bezosobowe prowadzenie firmy i dystans wobec podwładnych`,`Brak jakichkolwiek formalnych zasad`],
+ correct:[0,1,2],explain:`Weber wskazał 5 cech: podział pracy, spójne zasady, hierarchię, bezosobowość/dystans oraz awans oparty na wiedzy fachowej. Brak zasad jest sprzeczny z modelem biurokratycznym.`},
+{id:'w1q11',lec:'w1',q:`Pojęcie "synergia" w podejściu systemowym oznacza, że:`,
+ options:[`Całość jest większa od sumy jej części`,`Każda część działa w izolacji`,`System nie współdziała z otoczeniem`,`Sprzężenie zwrotne jest zbędne`],
+ correct:[0],explain:`Synergia: zespoły współpracując i oddziałując na siebie stają się wydajniejsze niż działając w odosobnieniu — całość przewyższa sumę części.`},
+{id:'w1q12',lec:'w1',q:`Karol Adamiecki jest twórcą "prawa harmonii", które obejmuje harmonię:`,
+ options:[`Wydziałów, czynności i ducha`,`Płac, premii i kar`,`Planowania, organizowania i kontroli`,`Rekrutacji, selekcji i adaptacji`],
+ correct:[0],explain:`Prawo harmonii Adamieckiego: harmonia wydziałów, harmonia czynności i harmonia ducha (zgodność tego, co robisz, z tym, co chcesz robić).`},
+
+/* ====================== WYKŁAD 2 ====================== */
+{id:'w2q1',lec:'w2',q:`Stanowisko organizacyjne (pracy) to:`,
+ options:[`Najmniejszy element struktury organizacyjnej, na którym odbywa się proces pracy`,`Synonim całego działu firmy`,`Dokument kadrowy pracownika`,`Forma umowy o pracę`],
+ correct:[0],explain:`Stanowisko pracy to najmniejszy element struktury organizacyjnej, wyróżniający się statycznym układem elementów oraz dynamiką pracy ludzkiej.`},
+{id:'w2q2',lec:'w2',q:`Najważniejsza zasada przy tworzeniu opisu stanowiska pracy (OSP) brzmi:`,
+ options:[`OSP dotyczy PRACY, a nie OSOBY, która zajmuje stanowisko`,`OSP opisuje osobiste preferencje pracownika`,`OSP zastępuje umowę o pracę`,`OSP tworzy się tylko dla kierowników`],
+ correct:[0],explain:`OSP odnosi się do obszarów związanych ze stanowiskiem (zadania, odpowiedzialność, kompetencje), a nie do konkretnej osoby i jej preferencji.`},
+{id:'w2q3',lec:'w2',q:`Czym różnią się stanowiska liniowe od sztabowych?`,
+ options:[`Źródłem władzy — liniowe mają autorytet formalny, sztabowe władzę ekspercką`,`Wyłącznie wysokością wynagrodzenia`,`Liczbą podwładnych`,`Niczym — to synonimy`],
+ correct:[0],explain:`Kierownicy liniowi mają autorytet formalny i prawo decyzji; sztab sprawuje władzę ekspercką (funkcjonalną) — doradza, nie wydaje poleceń.`},
+{id:'w2q4',lec:'w2',q:`Które stwierdzenia o stanowiskach sztabowych są prawdziwe? (wielokrotny wybór)`,
+ options:[`Na ogół nie mają formalnych uprawnień do wydawania poleceń`,`Sprawują głównie władzę ekspercką (funkcjonalną)`,`Wpływają pośrednio na cele główne organizacji`,`Mają pełną władzę nagradzania i wymuszania`],
+ correct:[0,1,2],explain:`Sztab doradza, służy radą i wsparciem, wpływa pośrednio. Władzę nagradzania i wymuszania mają stanowiska liniowe, nie sztabowe.`},
+{id:'w2q5',lec:'w2',q:`Do jakich obszarów ZZL wykorzystuje się opis stanowiska pracy? (wielokrotny wybór)`,
+ options:[`Rekrutacja i selekcja`,`Oceny okresowe`,`Wartościowanie stanowisk i kształtowanie wynagrodzeń`,`Planowanie szkoleń i ścieżek rozwoju`],
+ correct:[0,1,2,3],explain:`OSP jest punktem wyjścia do rekrutacji, ocen okresowych, szkoleń, ścieżek kariery, wynagrodzeń i projektowania zmian organizacyjnych.`},
+{id:'w2q6',lec:'w2',q:`W kontekście OSP skrót KPI oznacza:`,
+ options:[`Wskaźniki efektywności (rezultaty, według których pracownik jest oceniany)`,`Kartę pracy indywidualnej`,`Kodeks postępowania interpersonalnego`,`Klasyfikację potrzeb i interesów`],
+ correct:[0],explain:`KPI (Key Performance Indicators) to wskaźniki efektywności — rezultaty pracy, według których oceniany jest pracownik (jedno z 8 kluczowych pytań OSP).`},
+{id:'w2q7',lec:'w2',q:`Która z poniższych NIE jest jedną z 5 metod zbierania informacji do OSP?`,
+ options:[`Assessment Center kandydatów zewnętrznych`,`Wywiady bezpośrednie "180 stopni"`,`Panele specjalistyczne`,`Obserwacje`],
+ correct:[0],explain:`Pięć metod to: przeglądy istniejących opisów, wywiady 180°, panele specjalistyczne, listy kontrolne czynności (opisy procesów) i obserwacje. Assessment Center to metoda selekcji kandydatów, nie tworzenia OSP.`},
+{id:'w2q8',lec:'w2',q:`Wywiad "180 stopni" przy tworzeniu OSP polega na rozmowie z:`,
+ options:[`Osobą zajmującą stanowisko oraz jej bezpośrednim przełożonym`,`Wyłącznie klientami firmy`,`Wszystkimi pracownikami firmy`,`Konkurencyjnymi przedsiębiorstwami`],
+ correct:[0],explain:`Wywiad 180° prowadzi się wg ustalonej struktury z osobą zajmującą stanowisko oraz jej bezpośrednim przełożonym.`},
+
+/* ====================== WYKŁAD 3 ====================== */
+{id:'w3q1',lec:'w3',q:`Przywództwo można zdefiniować jako:`,
+ options:[`Zdolność wpływania na ludzi tak, by dobrowolnie angażowali się w realizację wspólnych celów`,`Wyłącznie formalną władzę wynikającą ze stanowiska`,`Kontrolowanie wyników i koordynowanie zasobów`,`Planowanie i organizowanie pracy`],
+ correct:[0],explain:`Przywództwo to dobrowolne angażowanie ludzi we wspólne cele — siła lidera wynika z autorytetu, kompetencji, komunikacji i relacji, nie tylko z formalnej władzy.`},
+{id:'w3q2',lec:'w3',q:`Co najlepiej oddaje różnicę między menedżerem a liderem?`,
+ options:[`Menedżer dba, by zadania wykonano; lider sprawia, że ludzie chcą je wykonywać dobrze`,`To dokładnie te same role`,`Lider zajmuje się tylko kontrolą wyników`,`Menedżer nigdy nie planuje`],
+ correct:[0],explain:`Zarządzanie koncentruje się na planowaniu/kontroli, przywództwo na inspirowaniu i zaangażowaniu — lider sprawia, że ludzie chcą działać z poczuciem sensu.`},
+{id:'w3q3',lec:'w3',q:`Który styl przywództwa jest współcześnie uznawany za szczególnie wartościowy, bo dostosowuje działanie do sytuacji i ludzi?`,
+ options:[`Sytuacyjny`,`Autokratyczny`,`Liberalny`,`Biurokratyczny`],
+ correct:[0],explain:`Styl sytuacyjny zakłada brak jednego najlepszego stylu — dopasowanie do sytuacji, doświadczenia pracownika, zadania i etapu rozwoju zespołu.`},
+{id:'w3q4',lec:'w3',q:`Na ilu wymiarach opiera się siatka stylów kierowania Blake'a i Mouton i ile stylów pozwala wyróżnić?`,
+ options:[`2 wymiary (orientacja na produkcję i na ludzi), 81 stylów`,`3 wymiary, 27 stylów`,`1 wymiar, 9 stylów`,`4 wymiary, 16 stylów`],
+ correct:[0],explain:`Siatka opiera się na dwóch osiach (orientacja na zadania i na ludzi, skala 1–9), co daje 81 stylów; 5 z nich nazwano.`},
+{id:'w3q5',lec:'w3',q:`Styl 9.9 w siatce Blake'a i Mouton (wysoka orientacja na zadania i na ludzi) to styl:`,
+ options:[`Demokratyczny/zespołowy — uważany za najbardziej efektywny`,`Zubożony/bierny`,`Autokratyczny/zadaniowy`,`Klubowy`],
+ correct:[0],explain:`Styl 9.9 (zespołowy) łączy maksymalną orientację na zadania i ludzi — oparty na zaangażowaniu, zaufaniu i wspólnej realizacji celów, uznawany za najbardziej efektywny.`},
+{id:'w3q6',lec:'w3',q:`Kim jest "first-time manager"?`,
+ options:[`Osobą obejmującą po raz pierwszy funkcję kierowniczą, często awansującą ze specjalisty`,`Najstarszym stażem menedżerem w firmie`,`Konsultantem zewnętrznym`,`Pracownikiem na okresie próbnym`],
+ correct:[0],explain:`First-time manager po raz pierwszy obejmuje stanowisko kierownicze — najtrudniejsza zmiana to przejście od samodzielnej pracy do odpowiedzialności za wyniki innych.`},
+{id:'w3q7',lec:'w3',q:`Które z poniższych to typowe wyzwania first-time managera? (wielokrotny wybór)`,
+ options:[`Trudność w delegowaniu`,`Zmienione relacje z byłymi współpracownikami`,`Potrzeba podejmowania niepopularnych decyzji`,`Brak jakiejkolwiek odpowiedzialności`],
+ correct:[0,1,2],explain:`Wyzwania to m.in. trudność w delegowaniu, zmienione relacje, niepopularne decyzje, odpowiedzialność za ludzi i brak przygotowania menedżerskiego — odpowiedzialność rośnie, a nie znika.`},
+{id:'w3q8',lec:'w3',q:`Motywacja wewnętrzna w porównaniu z zewnętrzną jest:`,
+ options:[`Trwalsza i silniej wpływa na zaangażowanie`,`Zawsze mniej istotna`,`Oparta wyłącznie na premiach`,`Niemożliwa do wykorzystania w pracy`],
+ correct:[0],explain:`Motywacja wewnętrzna (sens pracy, rozwój, satysfakcja) jest trwalsza i silniej wpływa na zaangażowanie niż zewnętrzna (płaca, premie, kary).`},
+{id:'w3q9',lec:'w3',q:`W dwuczynnikowej teorii Herzberga czynniki higieny (np. płaca, warunki pracy):`,
+ options:[`Ich brak powoduje niezadowolenie, ale same w sobie nie motywują`,`Są jedynym źródłem motywacji`,`Nie mają żadnego znaczenia`,`Zawsze gwarantują wysokie zaangażowanie`],
+ correct:[0],explain:`Brak czynników higieny powoduje niezadowolenie, ale ich obecność nie buduje motywacji — do zaangażowania potrzebne są motywatory (osiągnięcia, uznanie, rozwój, odpowiedzialność).`},
+{id:'w3q10',lec:'w3',q:`Z jakich trzech elementów składa się motywacja wg teorii oczekiwań Vrooma?`,
+ options:[`Oczekiwanie, instrumentalność, wartościowość (walencja)`,`Higiena, motywatory, kontrola`,`Osiągnięcia, władza, przynależność`,`Cele, zadania, ocena`],
+ correct:[0],explain:`Vroom: motywacja = oczekiwanie (wysiłek→wynik) × instrumentalność (wynik→nagroda) × wartościowość (wartość nagrody).`},
+{id:'w3q11',lec:'w3',q:`Teoria X i Y McGregora — które zdania są poprawne? (wielokrotny wybór)`,
+ options:[`Teoria X zakłada, że ludzie są leniwi i wymagają kontroli`,`Teoria Y zakłada, że ludzie są kreatywni i szukają samorealizacji`,`Teoria Y opiera się na delegowaniu i partycypacji`,`Teoria X opiera się na pełnej autonomii pracownika`],
+ correct:[0,1,2],explain:`X: ludzie leniwi, motywacja płacą/karą, ścisły nadzór. Y: kreatywni, zaangażowani, motywacja przez rozwój, autonomię i delegowanie. Autonomia to cecha podejścia Y, nie X.`},
+{id:'w3q12',lec:'w3',q:`Które czynniki są typowymi DEMOTYWATORAMI w zespole? (wielokrotny wybór)`,
+ options:[`Brak docenienia`,`Niesprawiedliwe traktowanie i faworyzowanie`,`Nadmierna kontrola`,`Jasne i realistyczne cele`],
+ correct:[0,1,2],explain:`Demotywatory to m.in. brak docenienia, niesprawiedliwość, nadmierna kontrola, niejasne cele, brak feedbacku. Jasne cele motywują, nie demotywują.`},
+{id:'w3q13',lec:'w3',q:`Pojęcie "homo oeconomicus" wiąże się przede wszystkim z poglądem, że:`,
+ options:[`Człowiek racjonalnie kalkuluje korzyści i motywuje go przede wszystkim płaca (prekursor: Taylor)`,`Ludzi motywuje wyłącznie samorealizacja`,`Pieniądze nie mają znaczenia`,`Motywacja jest niemierzalna`],
+ correct:[0],explain:`Homo oeconomicus to człowiek racjonalny, kalkulujący korzyści materialne; wczesne teorie (Taylor) definiowały motywację jako relację motywacja–płaca.`},
+
+/* ====================== WYKŁAD 4 ====================== */
+{id:'w4q1',lec:'w4',q:`Jaka jest poprawna kolejność cyklu zarządzania zespołem?`,
+ options:[`Cele → Zadania → Delegowanie → Feedback → Ocena`,`Ocena → Cele → Feedback → Zadania → Delegowanie`,`Delegowanie → Cele → Ocena → Zadania → Feedback`,`Feedback → Ocena → Cele → Delegowanie → Zadania`],
+ correct:[0],explain:`Cykl: 1. Cele (po co?) → 2. Zadania (co i kiedy?) → 3. Delegowanie (kto, z jakimi uprawnieniami?) → 4. Feedback (korekta) → 5. Ocena (co dalej?).`},
+{id:'w4q2',lec:'w4',q:`Co oznacza skrót SMART w kontekście celów?`,
+ options:[`Konkretny, Mierzalny, Osiągalny, Istotny, Określony w czasie`,`Szybki, Modułowy, Ambitny, Realny, Tani`,`Strategiczny, Mierzalny, Adaptacyjny, Ryzykowny, Trwały`,`Społeczny, Motywujący, Aktywny, Rozwojowy, Techniczny`],
+ correct:[0],explain:`SMART: Specific (konkretny), Measurable (mierzalny), Achievable (osiągalny), Relevant (istotny), Time-bound (określony w czasie).`},
+{id:'w4q3',lec:'w4',q:`Metoda OKR składa się z:`,
+ options:[`Objective (inspirujący cel) i Key Results (mierzalne rezultaty)`,`Tylko listy zadań`,`Fakty, Uczucia, Konsekwencje, Oczekiwania`,`Goal, Reality, Options, Will`],
+ correct:[0],explain:`OKR = Objective (jakościowy, inspirujący kierunek) + Key Results (mierzalne rezultaty). Kieruje energię zespołu na najważniejsze rezultaty.`},
+{id:'w4q4',lec:'w4',q:`Która metoda wyznaczania celów najlepiej pasuje do rozmowy rozwojowej / coachingowej 1:1?`,
+ options:[`GROW (Goal, Reality, Options, Will)`,`KPI`,`MBO`,`CLEAR`],
+ correct:[0],explain:`GROW (Goal–Reality–Options–Will) porządkuje rozmowę rozwojową; sprawdza się w coachingu i rozwoju pracownika.`},
+{id:'w4q5',lec:'w4',q:`Czym jest prawidłowe delegowanie?`,
+ options:[`Świadomym przekazaniem zadania, uprawnień i odpowiedzialności razem`,`Zrzuceniem niechcianej pracy na podwładnych`,`Przekazaniem zadania bez żadnych uprawnień`,`Przekazaniem końcowej odpowiedzialności za wynik na pracownika`],
+ correct:[0],explain:`Delegowanie to świadome przekazanie zadania + uprawnień (decyzyjności) + odpowiedzialności razem. Menedżer może delegować wykonanie, ale nie końcową odpowiedzialność za wynik.`},
+{id:'w4q6',lec:'w4',q:`Na najwyższym (5.) poziomie delegowania pracownik:`,
+ options:[`Ma pełną odpowiedzialność i decyduje samodzielnie w ustalonym zakresie`,`Wykonuje wyłącznie według dokładnej instrukcji`,`Tylko proponuje rozwiązanie, decyzję podejmuje menedżer`,`Nie ma żadnej autonomii`],
+ correct:[0],explain:`Poziom 5 to pełna autonomia — pracownik decyduje samodzielnie w ramach ustalonych granic i oczekiwanego rezultatu (poziom 1 to wykonanie wg instrukcji).`},
+{id:'w4q7',lec:'w4',q:`Które zadania warto delegować? (wielokrotny wybór)`,
+ options:[`Zadania rozwojowe`,`Zadania powtarzalne z jasnym standardem`,`Decyzje operacyjne blisko pracy zespołu`,`Sprawy poufne i krytyczne`],
+ correct:[0,1,2],explain:`Deleguj zadania rozwojowe, powtarzalne i decyzje operacyjne. Spraw poufnych/krytycznych oraz końcowej odpowiedzialności menedżerskiej się nie deleguje.`},
+{id:'w4q8',lec:'w4',q:`Model feedbacku SBI to:`,
+ options:[`Situation – Behavior – Impact`,`Strategy – Budget – Implementation`,`Skills – Behavior – Intelligence`,`Situation – Benefit – Incentive`],
+ correct:[0],explain:`SBI = Situation (sytuacja) – Behavior (zachowanie) – Impact (wpływ). Ogranicza obronność, bo opiera rozmowę na obserwacji, nie na osądzie osoby.`},
+{id:'w4q9',lec:'w4',q:`Co oznacza skrót FUKO w metodzie feedbacku korygującego?`,
+ options:[`Fakty – Uczucia – Konsekwencje – Oczekiwania`,`Funkcja – Uprawnienia – Kontrola – Ocena`,`Feedback – Uznanie – Kierunek – Odpowiedzialność`,`Fakty – Uwagi – Kary – Obietnice`],
+ correct:[0],explain:`FUKO = Fakty, Uczucia, Konsekwencje, Oczekiwania — feedback korygujący, bardziej naturalny po polsku niż DESC.`},
+{id:'w4q10',lec:'w4',q:`Zgodnie z zasadą dobrej oceny pracownika:`,
+ options:[`Pracownik nie powinien usłyszeć na ocenie niczego całkowicie nowego`,`Ocena powinna być zaskoczeniem mobilizującym pracownika`,`Ocenę opieramy głównie na wrażeniu i pamięci`,`Ocena zastępuje bieżący feedback`],
+ correct:[0],explain:`Ocena to ciągłość feedbacku, nie niespodzianka — pracownik nie powinien usłyszeć niczego całkowicie nowego. "Ocena z pamięci" to jedna z pułapek menedżera.`},
+
+/* ====================== WYKŁAD 5 ====================== */
+{id:'w5q1',lec:'w5',q:`Proces doboru pracowników obejmuje dwie fazy:`,
+ options:[`Rekrutację i selekcję`,`Planowanie i kontrolę`,`Adaptację i ocenę`,`Szkolenie i awans`],
+ correct:[0],explain:`Dobór pracowników to rekrutacja (określenie potrzeb, profili, kryteriów) i selekcja (wybór kandydatów metodami, m.in. wywiady i testy).`},
+{id:'w5q2',lec:'w5',q:`Które stwierdzenia o rekrutacji wewnętrznej są zaletami? (wielokrotny wybór)`,
+ options:[`Znajomość organizacji i jej kultury`,`Niższe koszty rekrutacji`,`Większa lojalność pracowników`,`Dopływ "świeżej krwi" do organizacji`],
+ correct:[0,1,2],explain:`Zalety rekrutacji wewnętrznej: znajomość organizacji, niższe koszty, lojalność, mniejsze ryzyko niedopasowania. Dopływ "świeżej krwi" to zaleta rekrutacji ZEWNĘTRZNEJ.`},
+{id:'w5q3',lec:'w5',q:`Główną wadą rekrutacji zewnętrznej jest m.in.:`,
+ options:[`Wysokie koszty i czasochłonność oraz konieczność wdrożenia`,`Brak dopływu nowych kwalifikacji`,`Zawężenie pola wyboru kandydatów`,`Utrwalanie starych przyzwyczajeń`],
+ correct:[0],explain:`Wady rekrutacji zewnętrznej: wysokie koszty, czasochłonność, konieczność wdrożenia, nieznajomość kultury. Zawężenie wyboru i utrwalanie przyzwyczajeń to wady rekrutacji wewnętrznej.`},
+{id:'w5q4',lec:'w5',q:`Kryteria selekcji "mierzalne" to takie, które:`,
+ options:[`Można wyrazić liczbowo lub punktowo (np. staż, poziom wykształcenia)`,`Są trudne do oceny ilościowej (np. ambicja)`,`Eliminują kandydata`,`Są niezgodne z prawem`],
+ correct:[0],explain:`Mierzalne kryteria można wyrazić liczbowo (staż, wykształcenie); niemierzalne (ambicja, odporność na stres) są trudne do ilościowej oceny.`},
+{id:'w5q5',lec:'w5',q:`Która metoda selekcji jest opisana jako "główna metoda selekcji", choć czasochłonna?`,
+ options:[`Wywiad (rozmowa kwalifikacyjna)`,`Analiza dokumentów aplikacyjnych`,`Referencje`,`Testy medyczne`],
+ correct:[0],explain:`Wywiad jest główną metodą selekcji — pozwala ocenić treść wypowiedzi, mowę ciała, motywację, pewność siebie; jest jednak czasochłonny i wymaga przygotowania.`},
+{id:'w5q6',lec:'w5',q:`Z ilu zasadniczych części składa się rozmowa kwalifikacyjna?`,
+ options:[`Pięciu (wprowadzenie, zebranie informacji o kandydacie, informacja o organizacji, pytania kandydata, zakończenie)`,`Dwóch`,`Trzech`,`Ośmiu`],
+ correct:[0],explain:`Pięć części: wprowadzenie → zebranie informacji o kandydacie → informacja o organizacji → odpowiedzi na pytania kandydata → zakończenie.`},
+{id:'w5q7',lec:'w5',q:`Które są rodzajami testów selekcyjnych? (wielokrotny wybór)`,
+ options:[`Testy psychologiczne`,`Testy wiedzy i umiejętności`,`Próbki pracy i symulacje`,`Testy lojalnościowe konkurencji`],
+ correct:[0,1,2],explain:`Rodzaje testów: psychologiczne, wiedzy, umiejętności, próbki pracy i symulacje, psychometryczne, medyczne.`},
+{id:'w5q8',lec:'w5',q:`Assessment Center (centrum oceny) charakteryzuje się tym, że:`,
+ options:[`Ma wysoką trafność i rzetelność, ale wysokie koszty — stosowany głównie przy stanowiskach kierowniczych`,`Jest najtańszą metodą selekcji`,`Nie wymaga analizy stanowiska pracy`,`Opiera się wyłącznie na analizie dokumentów`],
+ correct:[0],explain:`AC to wszechstronne badanie predyspozycji przez asesorów; zalety to wysoka trafność i rzetelność, wadą wysokie koszty — stąd stosowany głównie przy stanowiskach kierowniczych.`},
+{id:'w5q9',lec:'w5',q:`Które techniki są stosowane w assessment center? (wielokrotny wybór)`,
+ options:[`Koszyk zadań (in-basket)`,`Grupowa dyskusja i odgrywanie ról`,`Pisemna i grupowa analiza przypadku`,`Akordowy pomiar czasu pracy`],
+ correct:[0,1,2],explain:`Techniki AC: koszyk zadań, prezentacja, analiza przypadku (pisemna i grupowa), poszukiwanie faktów, odgrywanie ról, grupowa dyskusja. Pomiar akordowy to element tayloryzmu.`},
+{id:'w5q10',lec:'w5',q:`Zgodnie z projektem nowelizacji Kodeksu pracy (marzec 2026), nowa definicja mobbingu kładzie nacisk na:`,
+ options:[`Skutek, a nie intencję; nękanie uporczywe i powtarzalne`,`Wyłącznie jednorazowe, incydentalne zdarzenia`,`Intencję sprawcy jako warunek konieczny`,`Tylko przemoc fizyczną`],
+ correct:[0],explain:`Nowa definicja: liczy się skutek, nie intencja; mobbing to nękanie uporczywe i powtarzalne (stałe lub nawracające), incydenty są wykluczone z definicji mobbingu.`},
+{id:'w5q11',lec:'w5',q:`Które elementy przewiduje projekt nowelizacji dot. mobbingu (2026)? (wielokrotny wybór)`,
+ options:[`Minimalne zadośćuczynienie = sześciokrotność minimalnego wynagrodzenia (ponad 28 tys. zł)`,`Możliwość pozwania bezpośrednio sprawcy (mobbera)`,`Trzy formy przemocy: fizyczna, werbalna, pozawerbalna`,`Zniesienie wszelkiej odpowiedzialności pracodawcy`],
+ correct:[0,1,2],explain:`Projekt: min. odszkodowanie 6× minimalne wynagrodzenie, odpowiedzialność osobista mobbera, trzy formy przemocy. Odpowiedzialność pracodawcy nie zostaje zniesiona.`},
+{id:'w5q12',lec:'w5',q:`Zgodnie z projektem, firmy zatrudniające co najmniej ile osób muszą posiadać sformalizowany dokument o przeciwdziałaniu mobbingowi?`,
+ options:[`Co najmniej 9 osób`,`Co najmniej 50 osób`,`Co najmniej 250 osób`,`Każda firma niezależnie od wielkości`],
+ correct:[0],explain:`Firmy zatrudniające co najmniej 9 osób mają obowiązek posiadać sformalizowany dokument wewnętrzny; mniejsze muszą jasno komunikować reguły ochrony.`},
+
+/* ====================== WYKŁAD 6 ====================== */
+{id:'w6q1',lec:'w6',q:`Jaka jest nadrzędna zasada stosowania testów diagnostycznych w zespole?`,
+ options:[`Wynik testu to hipoteza do sprawdzenia, a nie wyrok o człowieku`,`Wynik testu jest ostateczną podstawą do zwolnienia`,`Test zastępuje rozmowę z pracownikiem`,`Wyniki należy upubliczniać całemu zespołowi`],
+ correct:[0],explain:`Diagnoza porządkuje obserwacje, ale wynik testu jest hipotezą do sprawdzenia — łączymy go z obserwacją pracy, rozmową i feedbackiem.`},
+{id:'w6q2',lec:'w6',q:`Na jakie pytanie odpowiada model Belbina?`,
+ options:[`Jaką rolę ktoś najchętniej przyjmuje w pracy zespołowej?`,`Jakiego stylu przywództwa wymaga zadanie?`,`Jakie środowisko pracy wzmacnia motywację?`,`Jaki jest poziom ryzyka projektu?`],
+ correct:[0],explain:`Belbin opisuje preferowane role zespołowe (wkład w pracę zespołu). Blanchard dotyczy stylu przywództwa, Holland — środowiska/motywacji.`},
+{id:'w6q3',lec:'w6',q:`Które z poniższych są rolami zespołowymi wg Belbina? (wielokrotny wybór)`,
+ options:[`Plant (kreatywność)`,`Monitor Evaluator (krytyczna ocena)`,`Completer Finisher (jakość, domykanie)`,`Realistic (praktyczne działanie)`],
+ correct:[0,1,2],explain:`Plant, Monitor Evaluator, Completer Finisher to role Belbina. "Realistic" to typ z modelu RIASEC Hollanda, nie rola Belbina.`},
+{id:'w6q4',lec:'w6',q:`Model Blancharda (przywództwo sytuacyjne) zakłada, że styl lidera zależy od:`,
+ options:[`Poziomu kompetencji i zaangażowania pracownika w konkretnym zadaniu`,`Wyłącznie wieku pracownika`,`Wielkości organizacji`,`Liczby lat stażu w firmie`],
+ correct:[0],explain:`Styl S1–S4 dobiera się do poziomu rozwoju (D1–D4) — kompetencji i zaangażowania w danym, konkretnym zadaniu.`},
+{id:'w6q5',lec:'w6',q:`W modelu Blancharda styl S1 (instruowanie) to:`,
+ options:[`Dużo kierowania, mało wsparcia — odpowiedni dla D1`,`Mało kierowania, mało wsparcia — dla D4`,`Mało kierowania, dużo wsparcia — dla D3`,`Dużo wsparcia i dużo kierowania — dla D2`],
+ correct:[0],explain:`S1 (instruowanie) = dużo kierowania, mało wsparcia — dla D1 (niskie kompetencje, wysoka motywacja, np. nowy pracownik w nowym zadaniu).`},
+{id:'w6q6',lec:'w6',q:`Co oznacza akronim RIASEC w modelu Hollanda?`,
+ options:[`Realistic, Investigative, Artistic, Social, Enterprising, Conventional`,`Risk, Impact, Analysis, Strategy, Evaluation, Control`,`Realny, Innowacyjny, Aktywny, Społeczny, Ekonomiczny, Centralny`,`Role, Idea, Action, Skill, Effort, Control`],
+ correct:[0],explain:`RIASEC: Realistic (praktyczne działanie), Investigative (analiza), Artistic (twórczość), Social (pomaganie), Enterprising (przedsiębiorczość), Conventional (porządek/procedury).`},
+{id:'w6q7',lec:'w6',q:`Zgodnie z modelem Blancharda, dlaczego nie delegujemy "osobie", lecz "osobie w odniesieniu do zadania"?`,
+ options:[`Ten sam pracownik może być D4 w jednym zadaniu, a D1 w innym (np. nowy system CRM)`,`Bo wszystkie zadania są identyczne`,`Bo poziom rozwoju nigdy się nie zmienia`,`Bo styl lidera powinien być zawsze taki sam`],
+ correct:[0],explain:`Poziom rozwoju zależy od zadania — pracownik świetny w obsłudze klienta (D4) może być początkujący (D1) przy nowym narzędziu, więc styl lidera zmienia się wraz z zadaniem.`},
+{id:'w6q8',lec:'w6',q:`Jakie są zasady etyczne stosowania testów psychologicznych? (wielokrotny wybór)`,
+ options:[`Poufność wyników`,`Dobrowolność i jasny cel diagnozy`,`Walidacja narzędzia (jakość psychometryczna)`,`Wykorzystanie wyniku jako podstawy wykluczenia z awansu`],
+ correct:[0,1,2],explain:`Zasady: poufność, dobrowolność, walidacja, brak dyskryminacji i uwzględnienie kontekstu. Wynik NIE może być prostą podstawą do wykluczenia z awansu/projektu.`},
+{id:'w6q9',lec:'w6',q:`Jak najlepiej połączyć trzy modele (Holland, Belbin, Blanchard)?`,
+ options:[`Holland — co przyciąga człowieka; Belbin — wkład w grupie; Blanchard — jakiego wsparcia wymaga teraz`,`Wszystkie odpowiadają na to samo pytanie`,`Tylko jeden z nich jest wiarygodny`,`Należy używać ich do trwałego etykietowania ludzi`],
+ correct:[0],explain:`Trzy pytania: 1) Holland — motywacja/co przyciąga, 2) Belbin — wkład w zespole, 3) Blanchard — wymagany styl wsparcia w danym zadaniu.`},
+
+/* ====================== WYKŁAD 7 ====================== */
+{id:'w7q1',lec:'w7',q:`Jaka jest zasada nadrzędna przy doborze formy umowy?`,
+ options:[`O charakterze umowy decyduje treść i sposób wykonywania pracy, a nie jej nazwa`,`Decyduje wyłącznie nazwa umowy`,`Zawsze najlepsza jest umowa B2B`,`Forma nie ma żadnego znaczenia prawnego`],
+ correct:[0],explain:`Klucz: czy występuje podporządkowanie, stałe miejsce i czas pracy oraz osobiste wykonywanie obowiązków — treść i sposób wykonywania pracy są ważniejsze niż nazwa.`},
+{id:'w7q2',lec:'w7',q:`Które cechy charakteryzują stosunek pracy (umowę o pracę)? (wielokrotny wybór)`,
+ options:[`Praca wykonywana osobiście`,`Podporządkowanie kierownictwu`,`Miejsce i czas wyznaczone przez pracodawcę`,`Brak prawa do urlopu`],
+ correct:[0,1,2],explain:`Cechy stosunku pracy: osobiste wykonywanie, podporządkowanie, wyznaczone miejsce i czas, wynagrodzenie, prawo do urlopu i BHP. Brak urlopu jest sprzeczny z umową o pracę.`},
+{id:'w7q3',lec:'w7',q:`Umowa zlecenia jest umową:`,
+ options:[`Starannego działania — liczy się wykonywanie czynności`,`Rezultatu — liczy się konkretny efekt`,`Tworzącą pełny stosunek pracy`,`Zawsze między dwoma przedsiębiorcami`],
+ correct:[0],explain:`Zlecenie to umowa starannego działania (liczy się wykonywanie czynności), w odróżnieniu od umowy o dzieło, która jest umową rezultatu.`},
+{id:'w7q4',lec:'w7',q:`Umowa o dzieło jest umową:`,
+ options:[`Rezultatu — najważniejszy jest konkretny efekt do odbioru`,`Starannego działania`,`Tworzącą stosunek pracy`,`Wymagającą podporządkowania kierownictwu`],
+ correct:[0],explain:`Umowa o dzieło to umowa rezultatu — wynagrodzenie za efekt (np. projekt logo, raport); wykonawca sam organizuje pracę.`},
+{id:'w7q5',lec:'w7',q:`Kontrakt B2B charakteryzuje się: (wielokrotny wybór)`,
+ options:[`Samodzielnością wykonawcy (organizuje czas, miejsce, sposób pracy)`,`Ryzykiem gospodarczym (sam rozlicza podatki i składki)`,`Ryzykiem pozorności (jeśli wygląda jak etat)`,`Wysokim podporządkowaniem kierownictwu`],
+ correct:[0,1,2],explain:`B2B to współpraca dwóch przedsiębiorców: samodzielność, ryzyko gospodarcze i ryzyko pozorności. Wysokie podporządkowanie jest cechą umowy o pracę.`},
+{id:'w7q6',lec:'w7',q:`Które są rodzajami umów o pracę?`,
+ options:[`Na okres próbny, na czas określony, na czas nieokreślony`,`Zlecenie, dzieło, B2B`,`NDA, zakaz konkurencji, szkoleniowa`,`Komfortowa, stresowa, pogłębiona`],
+ correct:[0],explain:`Trzy rodzaje umów o pracę: na okres próbny (sprawdzenie), na czas określony (do terminu) i na czas nieokreślony (najbardziej stabilna).`},
+{id:'w7q7',lec:'w7',q:`Klauzula NDA w umowie służy do:`,
+ options:[`Ochrony poufności — danych, strategii i know-how`,`Określenia wymiaru czasu pracy`,`Ustalenia wysokości premii`,`Finansowania szkoleń pracownika`],
+ correct:[0],explain:`NDA (poufność) chroni dane, strategie i know-how. Finansowanie rozwoju reguluje umowa szkoleniowa, a ochronę mienia — odpowiedzialność materialna.`},
+{id:'w7q8',lec:'w7',q:`Które sytuacje to typowe błędy w doborze umowy? (wielokrotny wybór)`,
+ options:[`Zlecenie zamiast etatu, gdy praca ma stałe godziny i kierownictwo`,`Dzieło bez możliwości wskazania konkretnego efektu`,`Fikcyjne B2B, gdy współpraca wygląda jak etat`,`Umowa o pracę dla stałego, podporządkowanego pracownika`],
+ correct:[0,1,2],explain:`Błędy: zlecenie zamiast etatu, dzieło bez dzieła, fikcyjne B2B, brak precyzyjnych zapisów. Umowa o pracę dla stałego, podporządkowanego pracownika jest prawidłowa.`},
+{id:'w7q9',lec:'w7',q:`W porównaniu form współpracy, przy której z nich ryzyko ponosi przede wszystkim wykonawca?`,
+ options:[`Umowa o dzieło`,`Umowa o pracę`,`Umowa zlecenia (ryzyko mieszane)`,`Żadna z nich`],
+ correct:[0],explain:`Przy umowie o dzieło ryzyko ponosi wykonawca; przy umowie o pracę — pracodawca; przy zleceniu ryzyko jest mieszane; przy B2B — przedsiębiorca.`},
+
+/* ====================== WYKŁAD 8 ====================== */
+{id:'w8q1',lec:'w8',q:`W definicji konfliktu kluczowe jest słowo "postrzegają", ponieważ:`,
+ options:[`Konflikt nie zawsze wynika z obiektywnej sprzeczności (może to być brak informacji, błędna interpretacja, uprzedzenia)`,`Konflikt zawsze jest obiektywny i mierzalny`,`Strony zawsze mają rację`,`Konflikt nie dotyczy emocji`],
+ correct:[0],explain:`Strony "postrzegają" cele/interesy jako sprzeczne — źródłem bywa brak informacji, błędna interpretacja lub uprzedzenia, dlatego menedżer powinien oddzielać fakty od interpretacji.`},
+{id:'w8q2',lec:'w8',q:`Które cechy charakteryzują konflikt KONSTRUKTYWNY? (wielokrotny wybór)`,
+ options:[`Ujawnia błędy organizacyjne`,`Pobudza kreatywność`,`Doprecyzowuje cele i pozwala porównać perspektywy`,`Prowadzi do personalnych ataków i rotacji`],
+ correct:[0,1,2],explain:`Konflikt konstruktywny ujawnia błędy, pobudza kreatywność, doprecyzowuje cele i prowadzi do lepszych decyzji. Personalne ataki i rotacja to cechy konfliktu destrukcyjnego.`},
+{id:'w8q3',lec:'w8',q:`Które z poniższych są źródłami konfliktów w zespole? (wielokrotny wybór)`,
+ options:[`Zadaniowe (sposób pracy, priorytety)`,`Kompetencyjne (kto za co odpowiada)`,`O zasoby (czas, budżet, ludzie)`,`Wynikające wyłącznie ze złej woli pracowników`],
+ correct:[0,1,2],explain:`Źródła konfliktów: zadaniowe, kompetencyjne, interpersonalne, wartości, o zasoby. Konflikt nie wynika wyłącznie ze złej woli — często z braku informacji lub niejasności.`},
+{id:'w8q4',lec:'w8',q:`Najbardziej dojrzałym, choć wymagającym czasu i zaufania, stylem reagowania na konflikt jest:`,
+ options:[`Współpraca`,`Unikanie`,`Rywalizacja`,`Dostosowanie się`],
+ correct:[0],explain:`Współpraca jest najbardziej dojrzałym stylem, ale wymaga czasu, zaufania i komunikacji. Unikanie utrwala problem, rywalizacja szkodzi jako stały styl.`},
+{id:'w8q5',lec:'w8',q:`Jaka jest poprawna kolejność etapów rozwoju konfliktu?`,
+ options:[`Ukryte napięcie → ujawnienie → eskalacja → utrwalenie → rozwiązanie albo rozpad`,`Eskalacja → rozwiązanie → ukryte napięcie → utrwalenie`,`Rozwiązanie → eskalacja → ujawnienie → napięcie`,`Utrwalenie → napięcie → rozwiązanie → ujawnienie`],
+ correct:[0],explain:`Etapy: 1. ukryte napięcie → 2. ujawnienie konfliktu → 3. eskalacja → 4. utrwalenie ("my" kontra "oni") → 5. rozwiązanie albo rozpad współpracy.`},
+{id:'w8q6',lec:'w8',q:`Opór pracowników wobec zmiany najczęściej:`,
+ options:[`Nie musi być złą wolą — często to naturalna reakcja na utratę przewidywalności`,`Zawsze wynika ze złej woli i lenistwa`,`Nigdy nie ma uzasadnienia`,`Dotyczy wyłącznie kierownictwa`],
+ correct:[0],explain:`Opór często wynika z lęku przed utratą kompetencji, kontroli czy bezpieczeństwa — to naturalna reakcja na utratę przewidywalności, a nie zła wola.`},
+{id:'w8q7',lec:'w8',q:`Czym różni się opór racjonalny od emocjonalnego wobec zmiany?`,
+ options:[`Racjonalny dotyczy konkretnych argumentów (wymaga danych i korekty planu), emocjonalny wynika z lęku (wymaga rozmowy i zaufania)`,`Racjonalny zawsze jest gorszy`,`Emocjonalny rozwiązuje się danymi i analizą`,`Nie ma między nimi różnicy`],
+ correct:[0],explain:`Opór racjonalny opiera się na argumentach (brak zasobów, błędy planu) i wymaga danych/korekty; emocjonalny wynika z lęku/zmęczenia i wymaga rozmowy, zaufania i wsparcia.`},
+{id:'w8q8',lec:'w8',q:`Jakie są 4 dźwignie zarządzania obawą przed zmianą?`,
+ options:[`Sens, Udział, Wsparcie, Konsekwencja`,`Kontrola, Kara, Nadzór, Presja`,`Cele, Zadania, Ocena, Awans`,`Plan, Budżet, Czas, Zakres`],
+ correct:[0],explain:`Cztery dźwignie: Sens (po co zmiana), Udział (zaproszenie do współtworzenia), Wsparcie (szkolenia, czas) i Konsekwencja (jasne zasady i ocena).`},
+{id:'w8q9',lec:'w8',q:`Struktura nieformalna w organizacji obejmuje: (wielokrotny wybór)`,
+ options:[`Nieformalnych liderów (wpływ bez funkcji kierowniczej)`,`Relacje, sympatie i zaufanie`,`Nieformalne kanały informacji (rozmowy korytarzowe)`,`Schemat organizacyjny i regulaminy`],
+ correct:[0,1,2],explain:`Struktura nieformalna to relacje, sympatie, nieformalni liderzy, kanały informacji i koalicje. Schemat organizacyjny i regulaminy należą do struktury FORMALNEJ.`},
+{id:'w8q10',lec:'w8',q:`Jak menedżer powinien zarządzać strukturami nieformalnymi?`,
+ options:[`Włączać nieformalnych liderów w procesy zmian i komunikować decyzje jasno, wcześnie i konsekwentnie`,`Całkowicie je ignorować`,`Zwalniać nieformalnych liderów`,`Opierać oceny pracy na prywatnych sympatiach`],
+ correct:[0],explain:`Menedżer powinien obserwować realny wpływ, włączać nieformalnych liderów, komunikować jasno (ograniczać plotki), dbać o sprawiedliwość i budować kulturę otwartości.`},
+
+/* ====================== ZARZĄDZANIE RYZYKIEM ====================== */
+{id:'rq1',lec:'r',q:`Jak definiuje się ryzyko wg PMBOK?`,
+ options:[`Niepewne zdarzenie, które jeśli wystąpi, ma pozytywny lub negatywny wpływ na cele projektu`,`Zdarzenie, które na pewno wystąpi`,`Wyłącznie zdarzenie o pozytywnym skutku`,`Zmaterializowany problem`],
+ correct:[0],explain:`Ryzyko to niepewne zdarzenie wpływające (pozytywnie lub negatywnie) na cele projektu: zakres, harmonogram, koszt, jakość. Ryzyko może, ale nie musi wystąpić.`},
+{id:'rq2',lec:'r',q:`Czym różni się PROBLEM od ryzyka?`,
+ options:[`Problem to ryzyko zmaterializowane — zdarzenie, które już wystąpiło`,`Problem to ryzyko, które nigdy nie wystąpi`,`Problem i ryzyko to dokładnie to samo`,`Problem dotyczy tylko finansów`],
+ correct:[0],explain:`Problem = ryzyko zmaterializowane (niespodziewane wydarzenie, które już zaszło). Ryzyko jest niepewne i dopiero może wystąpić.`},
+{id:'rq3',lec:'r',q:`Na jakie cele projektu może wpływać ryzyko wg PMBOK? (wielokrotny wybór)`,
+ options:[`Zakres`,`Harmonogram (czas)`,`Koszt`,`Jakość`],
+ correct:[0,1,2,3],explain:`Ryzyko może wpływać na wszystkie cztery cele projektu: zakres, harmonogram (czas), koszt i jakość.`},
+{id:'rq4',lec:'r',q:`Jak najczęściej wyraża się ocenę ryzyka, gdy prawdopodobieństwo jest trudne do oszacowania?`,
+ options:[`Miarami jakościowymi (znikome, duże itp.), a nie ilościowymi`,`Zawsze dokładnymi wartościami procentowymi`,`Wyłącznie w jednostkach pieniężnych`,`Nie ocenia się go wcale`],
+ correct:[0],explain:`Prawdopodobieństwo ryzyka jest zwykle trudne do oszacowania ilościowo, dlatego często używa się miar jakościowych (znikome, duże itp.).`},
+{id:'rq5',lec:'r',q:`Jak oblicza się poziom ryzyka (narażenie) w karcie ryzyka?`,
+ options:[`Prawdopodobieństwo × Wpływ (skutek)`,`Koszt − Korzyść`,`Czas + Zakres`,`Liczba ryzyk ÷ czas projektu`],
+ correct:[0],explain:`Narażenie = Prawdopodobieństwo [0..1] × Wpływ [1..10]. Macierz ryzyka klasyfikuje ryzyka (wysokie/średnie/niskie) wg iloczynu prawdopodobieństwa i skutku.`},
+{id:'rq6',lec:'r',q:`Które z poniższych są strategiami reakcji na zagrożenie (ryzyko)? (wielokrotny wybór)`,
+ options:[`Unikanie`,`Transfer (przeniesienie, np. ubezpieczenie)`,`Łagodzenie / redukcja`,`Akceptacja (bierna lub czynna)`],
+ correct:[0,1,2,3],explain:`Strategie reakcji na zagrożenie: unikanie, transfer (gwarancja/ubezpieczenie), łagodzenie/redukcja oraz akceptacja (bierna lub czynna z rezerwami projektowymi).`},
+{id:'rq7',lec:'r',q:`Czynna akceptacja ryzyka polega na utworzeniu rezerw projektowych. Jakie to rezerwy?`,
+ options:[`Finansowe, czasowe, zasobowe`,`Wyłącznie finansowe`,`Tylko kadrowe`,`Marketingowe i sprzedażowe`],
+ correct:[0],explain:`Czynna akceptacja to rezerwy projektowe: finansowe, czasowe i zasobowe oraz plany awaryjne/odwrotu i obejścia.`},
+{id:'rq8',lec:'r',q:`Kim jest "właściciel ryzyka" w rejestrze/karcie ryzyka?`,
+ options:[`Osoba odpowiedzialna za monitorowanie i wykonywanie działań określonych w planie postępowania`,`Zewnętrzny ubezpieczyciel`,`Klient projektu`,`Osoba, która spowodowała ryzyko`],
+ correct:[0],explain:`Właściciel ryzyka to osoba odpowiedzialna za monitorowanie danego ryzyka i realizację działań z planu postępowania.`},
+{id:'rq9',lec:'r',q:`Zgodnie z ISO 31000 zarządzanie ryzykiem: (wielokrotny wybór)`,
+ options:[`Tworzy i chroni wartość organizacji`,`Jest integralną częścią wszystkich procesów (nie wydzieloną strukturą)`,`Jest elementem podejmowania decyzji`,`Dotyczy wyłącznie poziomu operacyjnego`],
+ correct:[0,1,2],explain:`Wg ISO 31000 zarządzanie ryzykiem tworzy/chroni wartość, jest integralną częścią procesów na wszystkich poziomach (strategicznym, taktycznym, operacyjnym) i elementem decyzji — nie tylko operacyjnym.`}
+];
+
+/* ============================================================
+   STAN / LOCALSTORAGE
+   ============================================================ */
+const LS_KEYS={review:'zzl_review_v1',history:'zzl_history_v1'};
+function lsGet(k,def){try{return JSON.parse(localStorage.getItem(k))??def}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let reviewSet=new Set(lsGet(LS_KEYS.review,[]));
+let history=lsGet(LS_KEYS.history,[]);
+
+/* ============================================================
+   NAWIGACJA ZAKŁADEK
+   ============================================================ */
+const views={notes:document.getElementById('view-notes'),test:document.getElementById('view-test'),review:document.getElementById('view-review')};
+document.querySelectorAll('.tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    Object.values(views).forEach(v=>v.classList.remove('active'));
+    const v=b.dataset.view;views[v].classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(v==='test')renderTestHome();
+    if(v==='review')renderReview();
+  });
+});
+function updateRevBadge(){document.getElementById('revBadge').textContent=reviewSet.size}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastT;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
+
+/* ============================================================
+   QUIZ ENGINE
+   ============================================================ */
+let quiz=null; // {ids:[], idx, answers:{}, locked:{}, mode}
+const LECTURES=[
+ {id:'w1',name:'W1 · Strategiczna rola ZZL i teorie zarządzania'},
+ {id:'w2',name:'W2 · Opis stanowiska pracy'},
+ {id:'w3',name:'W3 · Przywództwo i motywacja'},
+ {id:'w4',name:'W4 · Cele, delegowanie, feedback, ocena'},
+ {id:'w5',name:'W5 · Rekrutacja, selekcja i mobbing 2026'},
+ {id:'w6',name:'W6 · Testy: Belbin, Blanchard, Holland'},
+ {id:'w7',name:'W7 · Umowy i formy zatrudnienia'},
+ {id:'w8',name:'W8 · Sytuacje problematyczne'},
+ {id:'r',name:'Dodatek · Zarządzanie ryzykiem'}
+];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function renderTestHome(){
+  const v=views.test;
+  const byL={};QUESTIONS.forEach(q=>{byL[q.lec]=(byL[q.lec]||0)+1});
+  let lecCards=LECTURES.map(l=>`<div class="mode-card" onclick="startQuiz('lec','${l.id}')"><b>${l.name}</b><span>${byL[l.id]||0} pytań</span></div>`).join('');
+  v.innerHTML=`
+    <div class="card quiz-setup">
+      <h2 class="section" style="margin-top:4px">📝 Wybierz tryb nauki</h2>
+      <p style="color:var(--muted);margin-top:0">Łącznie ${QUESTIONS.length} pytań pokrywających cały materiał. Pytania jedno- i wielokrotnego wyboru, z wyjaśnieniami.</p>
+      <div class="mode-grid">
+        <div class="mode-card" onclick="startQuiz('all')"><b>🎯 Cały materiał (losowo)</b><span>Wszystkie ${QUESTIONS.length} pytań w losowej kolejności</span></div>
+        <div class="mode-card" onclick="startQuiz('exam')"><b>⏱️ Tryb egzaminu (30 pytań)</b><span>Losowy zestaw – sprawdź gotowość</span></div>
+        <div class="mode-card" onclick="startQuiz('review')"><b>⭐ Tylko „Do powtórki” (${reviewSet.size})</b><span>Ćwicz oznaczone trudne pytania</span></div>
+        <div class="mode-card" onclick="startQuiz('wrong')"><b>🔁 Praca nad błędami</b><span>Pytania z ostatniego podejścia, w których pomyliłeś się</span></div>
+      </div>
+      <h3 style="color:#cdd5ff">📂 Według wykładu</h3>
+      <div class="mode-grid">${lecCards}</div>
+      <div id="historyBox"></div>
+    </div>`;
+  renderHistory();
+}
+let lastWrong=[];
+function startQuiz(mode,lecId){
+  let ids=[];
+  if(mode==='all')ids=shuffle(QUESTIONS.map(q=>q.id));
+  else if(mode==='exam')ids=shuffle(QUESTIONS.map(q=>q.id)).slice(0,Math.min(30,QUESTIONS.length));
+  else if(mode==='lec')ids=QUESTIONS.filter(q=>q.lec===lecId).map(q=>q.id);
+  else if(mode==='review'){ids=shuffle(QUESTIONS.filter(q=>reviewSet.has(q.id)).map(q=>q.id));if(!ids.length){toast('Brak pytań w „Do powtórki”. Oznacz pytania gwiazdką ⭐');return}}
+  else if(mode==='wrong'){ids=lastWrong.slice();if(!ids.length){toast('Brak zapisanych błędów – ukończ najpierw jakieś podejście');return}}
+  if(!ids.length){toast('Brak pytań w tym zestawie');return}
+  quiz={ids,idx:0,answers:{},locked:{},mode,startTime:Date.now()};
+  renderQuestion();
+}
+function getQ(id){return QUESTIONS.find(q=>q.id===id)}
+
+function renderQuestion(){
+  const v=views.test;
+  const id=quiz.ids[quiz.idx];const q=getQ(id);
+  const total=quiz.ids.length;const num=quiz.idx+1;
+  const isMulti=q.correct.length>1;
+  const sel=quiz.answers[id]||[];
+  const locked=quiz.locked[id]===true;
+  const pct=Math.round((num/total)*100);
+  const letters=['A','B','C','D','E','F'];
+  let opts=q.options.map((o,i)=>{
+    let cls='opt';
+    if(locked){
+      cls+=' locked';
+      if(q.correct.includes(i))cls+=' correct';
+      else if(sel.includes(i))cls+=' wrong';
+    }else if(sel.includes(i))cls+=' selected';
+    let mark='';
+    if(locked){if(q.correct.includes(i))mark='<span class="mark" style="color:var(--good)">✓</span>';else if(sel.includes(i))mark='<span class="mark" style="color:var(--bad)">✗</span>';}
+    return `<div class="${cls}" onclick="selectOpt(${i})"><div class="letter">${letters[i]}</div><div class="otext">${o}</div>${mark}</div>`;
+  }).join('');
+
+  let actionBtn='';
+  if(!locked){
+    actionBtn=`<button class="btn btn-primary confirm-btn" id="confirmBtn" onclick="confirmAnswer()" ${sel.length?'':'disabled'}>Sprawdź odpowiedź</button>`;
+  }
+  let explainHtml='';
+  if(locked){
+    const correctSel=arrEq(sel.slice().sort(),q.correct.slice().sort());
+    explainHtml=`<div class="explain show ${correctSel?'':'err'}">
+      <div class="verdict ${correctSel?'ok':'no'}">${correctSel?'✓ Poprawnie!':'✗ Niepoprawnie'}</div>
+      <div><b>Poprawna odpowiedź:</b> ${q.correct.map(i=>letters[i]).join(', ')} — ${q.correct.map(i=>stripTags(q.options[i])).join('; ')}</div>
+      <div style="margin-top:8px">${q.explain}</div>
+    </div>`;
+  }
+  v.innerHTML=`
+    <div class="card">
+      <div class="progressbar"><div style="width:${pct}%"></div></div>
+      <div class="q-meta">
+        <span>Pytanie ${num} / ${total}</span>
+        <span class="q-type ${isMulti?'multi':'single'}">${isMulti?'Wielokrotny wybór':'Jednokrotny wybór'}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div class="q-text">${q.q}</div>
+        <button class="star-btn ${reviewSet.has(id)?'on':''}" id="starBtn" title="Dodaj do powtórki" onclick="toggleStar('${id}')">★</button>
+      </div>
+      <div class="q-src">${lecName(q.lec)}</div>
+      ${isMulti&&!locked?'<div class="note-multi">ℹ️ Zaznacz wszystkie poprawne odpowiedzi, następnie kliknij „Sprawdź”.</div>':''}
+      <div class="options">${opts}</div>
+      ${actionBtn}
+      ${explainHtml}
+      <div class="btn-row">
+        <button class="btn btn-ghost" onclick="prevQ()" ${quiz.idx===0?'disabled':''}>← Wstecz</button>
+        ${quiz.idx<total-1?`<button class="btn btn-ghost" onclick="nextQ()">Następne →</button>`:`<button class="btn btn-primary" onclick="finishQuiz()">Zakończ test ✓</button>`}
+      </div>
+    </div>`;
+}
+function lecName(lec){const l=LECTURES.find(x=>x.id===lec);return l?l.name:lec}
+function stripTags(s){return s.replace(/<[^>]+>/g,'')}
+function arrEq(a,b){return a.length===b.length&&a.every((v,i)=>v===b[i])}
+
+function selectOpt(i){
+  const id=quiz.ids[quiz.idx];const q=getQ(id);
+  if(quiz.locked[id])return;
+  const isMulti=q.correct.length>1;
+  let sel=quiz.answers[id]||[];
+  if(isMulti){sel.includes(i)?sel=sel.filter(x=>x!==i):sel.push(i);}
+  else sel=[i];
+  quiz.answers[id]=sel;
+  renderQuestion();
+}
+function confirmAnswer(){
+  const id=quiz.ids[quiz.idx];
+  if(!(quiz.answers[id]&&quiz.answers[id].length))return;
+  quiz.locked[id]=true;
+  renderQuestion();
+}
+function nextQ(){if(quiz.idx<quiz.ids.length-1){quiz.idx++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}}
+function prevQ(){if(quiz.idx>0){quiz.idx--;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}}
+function toggleStar(id){
+  if(reviewSet.has(id)){reviewSet.delete(id);toast('Usunięto z „Do powtórki”')}
+  else{reviewSet.add(id);toast('Dodano do „Do powtórki” ⭐')}
+  lsSet(LS_KEYS.review,[...reviewSet]);updateRevBadge();
+  const b=document.getElementById('starBtn');if(b)b.classList.toggle('on',reviewSet.has(id));
+}
+function finishQuiz(){
+  let correct=0,answered=0;lastWrong=[];
+  quiz.ids.forEach(id=>{
+    const q=getQ(id);const sel=quiz.answers[id];
+    if(sel&&sel.length){answered++;
+      if(arrEq(sel.slice().sort(),q.correct.slice().sort()))correct++;
+      else lastWrong.push(id);
+    }else lastWrong.push(id);
+  });
+  const total=quiz.ids.length;const pct=Math.round(correct/total*100);
+  const rec={date:Date.now(),mode:quiz.mode,total,correct,pct,seconds:Math.round((Date.now()-quiz.startTime)/1000)};
+  history.unshift(rec);history=history.slice(0,30);lsSet(LS_KEYS.history,history);
+  renderResults(rec,answered);
+}
+function renderResults(rec,answered){
+  const v=views.test;const {total,correct,pct,seconds}=rec;
+  let grade,col,msg;
+  if(pct>=90){grade='Świetnie! 🏆';col='var(--good)';msg='Materiał opanowany. Tak trzymaj!'}
+  else if(pct>=70){grade='Dobrze 👍';col='var(--good)';msg='Solidnie. Dopracuj słabsze tematy.'}
+  else if(pct>=50){grade='Nieźle 🙂';col='var(--warn)';msg='Połowa za Tobą – powtórz trudniejsze zagadnienia.'}
+  else{grade='Do powtórki 📚';col='var(--bad)';msg='Wróć do notatek i spróbuj ponownie.'}
+  const r=52,c=2*Math.PI*r,off=c-(pct/100)*c;
+  let wrongBtn=lastWrong.length?`<button class="btn btn-ghost" onclick="startQuiz('wrong')">🔁 Popraw błędy (${lastWrong.length})</button>`:'';
+  v.innerHTML=`
+    <div class="card">
+      <h2 class="section" style="margin-top:4px;text-align:center">Wynik podejścia</h2>
+      <svg class="ring" width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="${r}" fill="none" stroke="var(--card2)" stroke-width="12"/>
+        <circle cx="65" cy="65" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round"
+          stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 65 65)"/>
+        <text x="65" y="72" text-anchor="middle" font-size="28" font-weight="800" fill="var(--txt)">${pct}%</text>
+      </svg>
+      <div class="result-sub" style="font-size:18px;font-weight:700;color:${col}">${grade}</div>
+      <div class="result-sub">${msg}</div>
+      <div class="stat-row">
+        <div class="s"><b style="color:var(--good)">${correct}</b><span>poprawnych</span></div>
+        <div class="s"><b style="color:var(--bad)">${total-correct}</b><span>błędnych</span></div>
+        <div class="s"><b>${total}</b><span>pytań</span></div>
+        <div class="s"><b>${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}</b><span>czas</span></div>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn btn-primary" onclick="renderTestHome()">🏠 Menu testu</button>
+        ${wrongBtn}
+        <button class="btn btn-ghost" onclick="reviewAttempt()">👁️ Przejrzyj odpowiedzi</button>
+      </div>
+    </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let savedQuizForReview=null;
+function reviewAttempt(){savedQuizForReview=quiz;renderAttemptReview()}
+function renderAttemptReview(){
+  const v=views.test;const q=savedQuizForReview;const letters=['A','B','C','D','E','F'];
+  let items=q.ids.map(id=>{
+    const Q=getQ(id);const sel=(q.answers[id]||[]);
+    const ok=arrEq(sel.slice().sort(),Q.correct.slice().sort());
+    return `<div class="rev-q">
+      <div class="qq">${ok?'✓':'✗'} ${Q.q}</div>
+      <div style="font-size:13.5px;color:var(--muted)">Twoja odpowiedź: ${sel.length?sel.map(i=>letters[i]).join(', '):'—'}</div>
+      <div class="aa">Poprawna: ${Q.correct.map(i=>letters[i]).join(', ')} — ${Q.correct.map(i=>stripTags(Q.options[i])).join('; ')}</div>
+      <div style="font-size:13.5px;margin-top:5px">${Q.explain}</div>
+      <div class="src">${lecName(Q.lec)}</div>
+    </div>`;
+  }).join('');
+  v.innerHTML=`<div class="card"><div class="btn-row" style="justify-content:flex-start"><button class="btn btn-ghost" onclick="renderTestHome()">← Menu</button></div><h2 class="section">Przegląd odpowiedzi</h2>${items}</div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderHistory(){
+  const box=document.getElementById('historyBox');if(!box)return;
+  if(!history.length){box.innerHTML='';return}
+  let rows=history.slice(0,8).map(h=>{
+    const d=new Date(h.date);const ds=d.toLocaleDateString('pl-PL')+' '+d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="list-item"><div><b>${h.pct}%</b> <small>(${h.correct}/${h.total})</small></div><small>${ds}</small></div>`;
+  }).join('');
+  box.innerHTML=`<h3 style="color:#cdd5ff">📊 Historia podejść</h3>${rows}<div style="text-align:center;margin-top:10px"><button class="icon-del" onclick="clearHistory()">Wyczyść historię</button></div>`;
+}
+function clearHistory(){history=[];lsSet(LS_KEYS.history,history);renderHistory()}
+
+/* ============================================================
+   WIDOK „DO POWTÓRKI”
+   ============================================================ */
+function renderReview(){
+  const v=views.review;const letters=['A','B','C','D','E','F'];
+  const ids=[...reviewSet];
+  let body;
+  if(!ids.length){
+    body=`<div class="empty">⭐ Lista „Do powtórki” jest pusta.<br><br>Podczas rozwiązywania testu kliknij gwiazdkę ★ przy trudnym pytaniu, aby zapisać je tutaj. Lista jest zachowywana w pamięci przeglądarki.</div>`;
+  }else{
+    let items=ids.map(id=>{const Q=getQ(id);if(!Q)return'';
+      return `<div class="rev-q">
+        <div style="display:flex;justify-content:space-between;gap:10px">
+          <div class="qq">${Q.q}</div>
+          <button class="star-btn on" onclick="unstarReview('${id}')" title="Usuń">★</button>
+        </div>
+        <div class="aa">Poprawna: ${Q.correct.map(i=>letters[i]).join(', ')} — ${Q.correct.map(i=>stripTags(Q.options[i])).join('; ')}</div>
+        <div style="font-size:13.5px;margin-top:5px">${Q.explain}</div>
+        <div class="src">${lecName(Q.lec)}</div>
+      </div>`;}).join('');
+    body=`<div class="btn-row" style="justify-content:space-between"><button class="btn btn-primary" onclick="goTestReview()">📝 Ćwicz te pytania</button><button class="icon-del" onclick="clearReview()">Wyczyść listę</button></div>${items}`;
+  }
+  v.innerHTML=`<div class="card"><h2 class="section" style="margin-top:4px">⭐ Do powtórki <span class="tag">${ids.length}</span></h2><p style="color:var(--muted);margin-top:0">Twoja osobista lista trudnych pytań i pojęć. Zapisana na stałe w tej przeglądarce.</p>${body}</div>`;
+}
+function unstarReview(id){reviewSet.delete(id);lsSet(LS_KEYS.review,[...reviewSet]);updateRevBadge();renderReview()}
+function clearReview(){if(confirm('Wyczyścić całą listę „Do powtórki”?')){reviewSet.clear();lsSet(LS_KEYS.review,[]);updateRevBadge();renderReview()}}
+function goTestReview(){document.querySelector('.tab-btn[data-view="test"]').click();startQuiz('review')}
+
+updateRevBadge();
+</script>
+</body>
+</html>
